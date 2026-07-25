@@ -42,9 +42,6 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet" />
 
-  <!-- Supabase Client JS SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -256,15 +253,13 @@
       </a>
     </div>
 
-    <!-- Secondary Links -->
+    <!-- Secondary Links (Privacy Policy · Terms and Conditions · Feedback ONLY) -->
     <nav class="footer-nav-links" aria-label="Legal and Feedback">
       <button id="open-privacy" class="footer-nav-link">Privacy Policy</button>
       <span class="footer-dot">•</span>
       <button id="open-terms" class="footer-nav-link">Terms and Conditions</button>
       <span class="footer-dot">•</span>
       <a href="mailto:lohithdaniel2804@gmail.com" class="footer-nav-link">Feedback</a>
-      <span class="footer-dot">•</span>
-      <button id="open-admin" class="footer-nav-link">Moderate</button>
     </nav>
   </footer>
 
@@ -321,27 +316,6 @@
         <h3>3. User Responsibilities</h3>
         <p>Users are solely responsible for ensuring that any YouTube URLs loaded into this preview tool comply with
           applicable copyright laws, terms of service, and fair-use guidelines.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Admin Moderation -->
-  <div id="admin-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="admin-title">
-    <div class="modal-card modal-card-lg">
-      <div class="modal-header">
-        <h2 id="admin-title" class="modal-title">Experience Moderation Panel</h2>
-        <button class="modal-close-btn" aria-label="Close Admin Moderation Modal">&times;</button>
-      </div>
-      <div class="modal-body admin-modal-body">
-        <div class="admin-filters">
-          <button class="admin-filter-btn active" data-filter="all">All</button>
-          <button class="admin-filter-btn" data-filter="approved">Approved</button>
-          <button class="admin-filter-btn" data-filter="pending">Pending</button>
-          <button class="admin-filter-btn" data-filter="rejected">Rejected</button>
-        </div>
-        <div id="admin-feed-list" class="admin-feed-list">
-          <!-- Populated dynamically with Approve, Reject, and DELETE controls -->
-        </div>
       </div>
     </div>
   </div>

@@ -1,5 +1,5 @@
 /**
- * VYEWSCOPE - Cinema Aspect Ratio Live Cropper & Community Feed
+ * VYEWSCOPE - Cinema Aspect Ratio Live Cropper & Instant Publish Community Feed
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -30,17 +30,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Modals
   const privacyModal = document.getElementById('privacy-modal');
   const termsModal = document.getElementById('terms-modal');
-  const adminModal = document.getElementById('admin-modal');
 
   const openPrivacyBtn = document.getElementById('open-privacy');
   const openTermsBtn = document.getElementById('open-terms');
-  const openAdminBtn = document.getElementById('open-admin');
   const closeModalBtns = document.querySelectorAll('.modal-close-btn');
-
-  // Admin Moderation DOM
-  const adminFeedList = document.getElementById('admin-feed-list');
-  const adminFilterBtns = document.querySelectorAll('.admin-filter-btn');
-  let currentAdminFilter = 'all';
 
   // ------------------------------------------------------------------------
   // 2. State & Configuration
@@ -62,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentVideoId = 'Way9Dexny3w';
 
   // ------------------------------------------------------------------------
-  // 3. Supabase Integration & Moderation Storage (NO SEED DATA)
+  // 3. Supabase Integration & Instant Publish Community Feed
   // ------------------------------------------------------------------------
   const SUPABASE_URL = 'https://ehgjcsqzgyswcuhabund.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVoZ2pjc3F6Z3lzd2N1aGFidW5kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ5NjgxNTQsImV4cCI6MjEwMDU0NDE1NH0.dd6RRc6CwblnCldLBzo8-ENHTpVh_THEXgjhGkZMZHs';
@@ -78,9 +71,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const LOCAL_FEED_KEY = 'vyewscope_community_experiences';
 
-  /**
-   * Get local entries — starts 100% empty (NO seed data)
-   */
   function getLocalEntries() {
     try {
       const stored = localStorage.getItem(LOCAL_FEED_KEY);
@@ -107,14 +97,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /**
-   * Render public community feed (shows approved/submitted entries)
-   * IMPORTANT: Never renders email address publicly!
+   * Render public community feed
+   * Filters for status === 'approved'
+   * NEVER renders email address publicly!
    */
   function renderFeed(entries) {
     if (!expFeed) return;
 
-    // Filter strictly for approved entries
-    const publicEntries = entries.filter(item => item.status === 'approved');
+    const publicEntries = entries.filter(item => !item.status || item.status === 'approved');
 
     if (publicEntries.length === 0) {
       expFeed.innerHTML = '<div class="feed-empty">No community experiences shared yet. Be the first to share!</div>';
@@ -164,6 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const { data, error } = await supabaseClient
           .from('experiences')
           .select('id, name, message, status, created_at')
+          .eq('status', 'approved')
           .order('created_at', { ascending: false })
           .limit(50);
 
@@ -177,140 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderFeed(entries);
   }
 
-  // ------------------------------------------------------------------------
-  // 4. Admin Moderation Panel (Approve / Reject / DELETE Controls)
-  // ------------------------------------------------------------------------
-  async function loadAdminFeed() {
-    if (!adminFeedList) return;
-    adminFeedList.innerHTML = '<div class="feed-loading">Loading moderation records...</div>';
-
-    let entries = getLocalEntries();
-
-    if (supabaseClient) {
-      try {
-        const { data, error } = await supabaseClient
-          .from('experiences')
-          .select('id, name, email, message, status, created_at')
-          .order('created_at', { ascending: false });
-
-        if (!error && data) {
-          entries = data;
-        }
-      } catch (err) {
-        console.warn('Supabase fetch failed in admin mode:', err);
-      }
-    }
-
-    // Filter by currentAdminFilter tab
-    let filtered = entries;
-    if (currentAdminFilter !== 'all') {
-      filtered = entries.filter(item => (item.status || 'pending') === currentAdminFilter);
-    }
-
-    if (filtered.length === 0) {
-      adminFeedList.innerHTML = `<div class="feed-empty">No entries found for status "${currentAdminFilter}".</div>`;
-      return;
-    }
-
-    adminFeedList.innerHTML = '';
-    filtered.forEach(item => {
-      const status = item.status || 'pending';
-      const card = document.createElement('div');
-      card.className = 'admin-entry-card';
-
-      card.innerHTML = `
-        <div class="admin-entry-header">
-          <div class="admin-entry-author-box">
-            <span class="admin-entry-author">${escapeHtml(item.name)}</span>
-            <span class="admin-entry-email">(${escapeHtml(item.email || 'No email')})</span>
-          </div>
-          <span class="admin-status-badge status-${status}">${status.toUpperCase()}</span>
-        </div>
-        <div class="admin-entry-body">${escapeHtml(item.message)}</div>
-        <div class="admin-entry-actions">
-          <button class="admin-btn btn-approve" data-id="${item.id}" ${status === 'approved' ? 'disabled' : ''}>Approve</button>
-          <button class="admin-btn btn-reject" data-id="${item.id}" ${status === 'rejected' ? 'disabled' : ''}>Reject</button>
-          <button class="admin-btn btn-delete" data-id="${item.id}">Delete</button>
-        </div>
-      `;
-
-      adminFeedList.appendChild(card);
-    });
-
-    // Attach Action Listeners: Approve, Reject, and DELETE
-    adminFeedList.querySelectorAll('.btn-approve').forEach(btn => {
-      btn.addEventListener('click', () => updateEntryStatus(btn.dataset.id, 'approved'));
-    });
-
-    adminFeedList.querySelectorAll('.btn-reject').forEach(btn => {
-      btn.addEventListener('click', () => updateEntryStatus(btn.dataset.id, 'rejected'));
-    });
-
-    adminFeedList.querySelectorAll('.btn-delete').forEach(btn => {
-      btn.addEventListener('click', () => deleteEntry(btn.dataset.id));
-    });
-  }
-
-  async function updateEntryStatus(id, newStatus) {
-    if (supabaseClient) {
-      try {
-        await supabaseClient
-          .from('experiences')
-          .update({ status: newStatus })
-          .eq('id', id);
-      } catch (err) {
-        console.warn('Supabase status update failed:', err);
-      }
-    }
-
-    // Local state fallback update
-    const list = getLocalEntries();
-    const target = list.find(item => String(item.id) === String(id));
-    if (target) {
-      target.status = newStatus;
-      saveLocalEntries(list);
-    }
-
-    await loadAdminFeed();
-    await loadCommunityFeed();
-  }
-
-  async function deleteEntry(id) {
-    if (!confirm('Are you sure you want to permanently delete this experience entry?')) {
-      return;
-    }
-
-    if (supabaseClient) {
-      try {
-        await supabaseClient
-          .from('experiences')
-          .delete()
-          .eq('id', id);
-      } catch (err) {
-        console.warn('Supabase delete failed:', err);
-      }
-    }
-
-    // Local state fallback update
-    let list = getLocalEntries();
-    list = list.filter(item => String(item.id) !== String(id));
-    saveLocalEntries(list);
-
-    await loadAdminFeed();
-    await loadCommunityFeed();
-  }
-
-  // Admin filter tabs
-  adminFilterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      adminFilterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentAdminFilter = btn.dataset.filter;
-      loadAdminFeed();
-    });
-  });
-
-  // Handle Form Submission
+  // Handle Form Submission (INSTANT PUBLISH: status = 'approved')
   if (expForm) {
     expForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -337,19 +195,20 @@ document.addEventListener('DOMContentLoaded', () => {
       expSubmitBtn.disabled = true;
       expSubmitBtn.textContent = 'Submitting...';
 
+      // Instant Publish Entry Object
       const newEntry = {
         id: 'exp-' + Date.now(),
         name: nameVal,
         email: emailVal, // Saved privately to DB/Storage, NEVER shown in public feed DOM
         message: msgVal,
-        status: 'pending', // Submissions enter moderation queue as pending
+        status: 'approved', // Published instantly
         created_at: new Date().toISOString()
       };
 
       if (supabaseClient) {
         try {
           await supabaseClient.from('experiences').insert([
-            { name: nameVal, email: emailVal, message: msgVal, status: 'pending' }
+            { name: nameVal, email: emailVal, message: msgVal, status: 'approved' }
           ]);
         } catch (err) {
           console.warn('Supabase insert fallback:', err);
@@ -361,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       expSubmitBtn.disabled = false;
       expSubmitBtn.textContent = 'Submit Experience';
-      expStatus.textContent = 'Thank you! Your format experience has been shared.';
+      expStatus.textContent = 'Thank you! Your format experience has been published.';
       expStatus.className = 'form-status-msg success';
 
       expName.value = '';
@@ -375,13 +234,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ------------------------------------------------------------------------
-  // 5. PRIMARY YouTube oEmbed Native Aspect Ratio Detection & URL Extraction
+  // 4. PRIMARY YouTube oEmbed Native Aspect Ratio Detection & URL Extraction
   // ------------------------------------------------------------------------
-  /**
-   * Fetches native aspect ratio of the video via YouTube's official oEmbed API as PRIMARY,
-   * falling back to noembed.com only if YouTube's own endpoint fails.
-   * @param {string} videoId 
-   */
   async function detectNativeAspect(videoId) {
     sourceNativeRatio = 16 / 9;
     const targetUrl = `https://www.youtube.com/watch?v=${videoId}`;
@@ -491,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ------------------------------------------------------------------------
-  // 6. Dynamic Cover-Fit Recropping Engine
+  // 5. Dynamic Cover-Fit Recropping Engine
   // ------------------------------------------------------------------------
   function recalculateCropStage() {
     if (!stageFrame || !stageViewport || !mainIframe) return;
@@ -532,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ------------------------------------------------------------------------
-  // 7. Format Selector Tiles Logic
+  // 6. Format Selector Tiles Logic
   // ------------------------------------------------------------------------
   function setActiveTile(selectedTile) {
     formatTiles.forEach(tile => {
@@ -583,7 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ------------------------------------------------------------------------
-  // 8. Modal Dialogs (Privacy, Terms, Admin)
+  // 7. Modal Dialogs (Privacy & Terms)
   // ------------------------------------------------------------------------
   function openModal(modal) {
     if (!modal) return;
@@ -613,14 +467,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (openAdminBtn) {
-    openAdminBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal(adminModal);
-      loadAdminFeed();
-    });
-  }
-
   closeModalBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const modal = btn.closest('.modal-overlay');
@@ -640,7 +486,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') {
       if (privacyModal && privacyModal.classList.contains('active')) closeModal(privacyModal);
       if (termsModal && termsModal.classList.contains('active')) closeModal(termsModal);
-      if (adminModal && adminModal.classList.contains('active')) closeModal(adminModal);
     }
   });
 
