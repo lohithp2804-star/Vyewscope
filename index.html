@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vyewscope — Cinema Aspect Ratio Live Preview & Cropper</title>
+
+  <!-- Meta Descriptions & SEO -->
+  <meta name="description"
+    content="Vyewscope lets cinephiles paste any YouTube video link and compare live framing across six real cinema aspect ratios (IMAX 70mm, IMAX, 70mm, 35mm, Dolby, PLF)." />
+  <meta name="keywords"
+    content="cinema aspect ratio, aspect ratio cropper, IMAX 70mm, 35mm, Dolby Cinema, video framing preview, cinephile tool" />
+  <meta name="author" content="Lohith P" />
+
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vyewscope — Cinema Aspect Ratio Live Preview" />
+  <meta property="og:description"
+    content="Paste any YouTube video link and watch it live-cropped across six real cinema aspect ratios." />
+  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vyewscope — Cinema Aspect Ratio Live Preview" />
+  <meta name="twitter:description"
+    content="Compare YouTube video framing live across IMAX 70mm, IMAX, 70mm, 35mm, Dolby, and PLF aspect ratios." />
+  <meta name="twitter:image" content="assets/og-image.png" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+
+  <!-- Google Fonts: Inter (UI), Cinzel (Headings), EB Garamond (Body Policy), IBM Plex Mono (Ratios) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Supabase Client JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- Minimal Header -->
+  <header class="site-header">
+    <a href="#" class="wordmark-container" aria-label="Vyewscope Home">
+      <svg class="header-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 6 11 V 6 H 11" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+        <path d="M 26 11 V 6 H 21" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+        <path d="M 6 21 V 26 H 11" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+        <path d="M 26 21 V 26 H 21" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+      </svg>
+      <span class="wordmark">Vyewscope</span>
+    </a>
+  </header>
+
+  <!-- Main Application Content -->
+  <main class="main-content">
+
+    <!-- Centered Hero Section (Tagline + Input Field) -->
+    <section class="hero-section" aria-label="YouTube Link Loader">
+      <p class="tagline">See every frame, every format</p>
+
+      <form id="input-form" class="input-form" novalidate>
+        <input type="url" id="youtube-url-input" class="url-input"
+          placeholder="Paste a YouTube link, e.g. https://youtu.be/..." aria-label="Paste YouTube URL"
+          autocomplete="off" spellcheck="false" />
+        <button type="submit" id="load-btn" class="load-btn" aria-label="Load Video">Load</button>
+      </form>
+      <div id="url-error" class="error-message" role="alert" aria-live="polite"></div>
+    </section>
+
+    <!-- 6 Format-Selector Tiles (ABOVE video stage) -->
+    <section class="tiles-wrapper" aria-label="Cinema Aspect Ratio Selector">
+      <div id="tiles-grid" class="tiles-grid" role="tablist" aria-label="Aspect Ratio Formats">
+
+        <!-- Tile 1: IMAX 70mm -->
+        <div class="tile-item">
+          <button type="button" class="format-tile active" data-format="imax-70mm" role="tab" aria-selected="true"
+            tabindex="0" aria-label="IMAX 70mm aspect ratio 1.43 to 1">
+            <span class="tile-name">IMAX 70mm</span>
+            <span class="tile-ratio desktop-ratio">1.43:1</span>
+            <svg class="tile-icon" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="2" width="16" height="14" rx="1" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+          <span class="tile-ratio mobile-ratio">1.43:1</span>
+        </div>
+
+        <!-- Tile 2: IMAX -->
+        <div class="tile-item">
+          <button type="button" class="format-tile" data-format="imax" role="tab" aria-selected="false" tabindex="-1"
+            aria-label="IMAX aspect ratio 1.90 to 1">
+            <span class="tile-name">IMAX</span>
+            <span class="tile-ratio desktop-ratio">1.90:1</span>
+            <svg class="tile-icon" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="3.5" width="20" height="11" rx="1" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+          <span class="tile-ratio mobile-ratio">1.90:1</span>
+        </div>
+
+        <!-- Tile 3: 70mm -->
+        <div class="tile-item">
+          <button type="button" class="format-tile" data-format="70mm" role="tab" aria-selected="false" tabindex="-1"
+            aria-label="70mm aspect ratio 2.20 to 1">
+            <span class="tile-name">70mm</span>
+            <span class="tile-ratio desktop-ratio">2.20:1</span>
+            <svg class="tile-icon" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1.5" y="4.5" width="21" height="9.5" rx="1" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+          <span class="tile-ratio mobile-ratio">2.20:1</span>
+        </div>
+
+        <!-- Tile 4: 35mm -->
+        <div class="tile-item">
+          <button type="button" class="format-tile" data-format="35mm" role="tab" aria-selected="false" tabindex="-1"
+            aria-label="35mm aspect ratio 2.39 to 1">
+            <span class="tile-name">35mm</span>
+            <span class="tile-ratio desktop-ratio">2.39:1</span>
+            <svg class="tile-icon" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="5" width="22" height="8" rx="1" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+          <span class="tile-ratio mobile-ratio">2.39:1</span>
+        </div>
+
+        <!-- Tile 5: Dolby -->
+        <div class="tile-item">
+          <button type="button" class="format-tile" data-format="dolby" role="tab" aria-selected="false" tabindex="-1"
+            aria-label="Dolby Cinema aspect ratio 1.85 to 1">
+            <span class="tile-name">Dolby</span>
+            <span class="tile-ratio desktop-ratio">1.85:1</span>
+            <svg class="tile-icon" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2.5" y="3.5" width="19" height="11" rx="1" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+          <span class="tile-ratio mobile-ratio">1.85:1</span>
+        </div>
+
+        <!-- Tile 6: PLF -->
+        <div class="tile-item">
+          <button type="button" class="format-tile" data-format="plf" role="tab" aria-selected="false" tabindex="-1"
+            aria-label="PLF aspect ratio 2.39 to 1">
+            <span class="tile-name">PLF</span>
+            <span class="tile-ratio desktop-ratio">2.39:1</span>
+            <svg class="tile-icon" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="5" width="22" height="8" rx="1" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+          <span class="tile-ratio mobile-ratio">2.39:1</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Video Crop Stage Container -->
+    <section class="stage-outer-container" aria-label="Live Video Crop Stage">
+      <div id="video-stage-frame" class="video-stage-frame">
+        <div id="stage-viewport" class="stage-viewport">
+          <iframe id="main-youtube-iframe"
+            src="https://www.youtube-nocookie.com/embed/Way9Dexny3w?autoplay=0&enablejsapi=1&rel=0&modestbranding=1"
+            title="YouTube Cinema Video Stage"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <p class="stage-disclaimer">Framing preview only — not physical screen size.</p>
+    </section>
+
+    <!-- Share Your Format Experience Section -->
+    <section class="experience-section" aria-label="Share Your Format Experience">
+      <div class="experience-card">
+        <h2 class="section-title">Share Your Format Experience</h2>
+        <p class="section-subtitle">Observed framing details or format comparisons? Drop your thoughts below.</p>
+
+        <form id="experience-form" class="experience-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="exp-name">Name</label>
+              <input type="text" id="exp-name" required placeholder="Your name or handle" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="exp-email">Email <span class="label-private">(Private — for developer only)</span></label>
+              <input type="email" id="exp-email" required placeholder="your.email@domain.com" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="exp-message">Message</label>
+            <textarea id="exp-message" rows="3" required
+              placeholder="Share how your footage or trailer framed across IMAX, 70mm, or Dolby..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="exp-submit-btn" class="submit-experience-btn">Submit Experience</button>
+          </div>
+          <div id="exp-status" class="form-status-msg" role="alert" aria-live="polite"></div>
+        </form>
+
+        <!-- Public Feed -->
+        <div class="feed-header">
+          <h3 class="feed-title">Community Experiences</h3>
+        </div>
+        <div id="experience-feed" class="experience-feed">
+          <!-- Dynamically populated entries -->
+          <div class="feed-loading">Loading community entries...</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-label">Connect with the developer</div>
+
+    <!-- Three exact icon links in exact order: Gmail, LinkedIn, GitHub -->
+    <div class="footer-social-icons">
+      <!-- 1. Gmail -->
+      <a href="mailto:lohithdaniel2804@gmail.com" class="social-link" aria-label="Email Developer" title="Email">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z" />
+        </svg>
+      </a>
+
+      <!-- 2. LinkedIn -->
+      <a href="https://www.linkedin.com/in/p-lohith-2074a331a" target="_blank" rel="noopener noreferrer"
+        class="social-link" aria-label="LinkedIn Profile" title="LinkedIn">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.41 12.93 11.14V10.16H10.16V18.5H12.93V13.82C12.93 12.54 13.95 11.5 15.24 11.5C16.53 11.5 17.55 12.54 17.55 13.82V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.16H5.5V18.5H8.27Z" />
+        </svg>
+      </a>
+
+      <!-- 3. GitHub -->
+      <a href="https://github.com/lohithp2804-star" target="_blank" rel="noopener noreferrer" class="social-link"
+        aria-label="GitHub Profile" title="GitHub">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21.03V19.31C6.73 19.91 6.14 17.97 6.14 17.97C5.68 16.81 5.03 16.5 5.03 16.5C4.12 15.88 5.1 15.9 5.1 15.9C6.1 15.97 6.63 16.93 6.63 16.93C7.5 18.45 8.97 18 9.54 17.76C9.63 17.11 9.89 16.67 10.17 16.42C7.95 16.17 5.62 15.31 5.62 11.5C5.62 10.39 6 9.48 6.65 8.77C6.55 8.51 6.2 7.48 6.75 6.09C6.75 6.09 7.59 5.82 9.5 7.11C10.3 6.89 11.15 6.78 12 6.78C12.85 6.78 13.7 6.89 14.5 7.11C16.41 5.82 17.25 6.09 17.25 6.09C17.8 7.48 17.45 8.51 17.35 8.77C18 9.48 18.38 10.39 18.38 11.5C18.38 15.32 16.04 16.16 13.81 16.41C14.17 16.72 14.5 17.33 14.5 18.26V21.03C14.5 21.27 14.66 21.59 15.17 21.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Secondary Links -->
+    <nav class="footer-nav-links" aria-label="Legal and Feedback">
+      <button id="open-privacy" class="footer-nav-link">Privacy Policy</button>
+      <span class="footer-dot">•</span>
+      <button id="open-terms" class="footer-nav-link">Terms and Conditions</button>
+      <span class="footer-dot">•</span>
+      <a href="mailto:lohithdaniel2804@gmail.com" class="footer-nav-link">Feedback</a>
+      <span class="footer-dot">•</span>
+      <button id="open-admin" class="footer-nav-link">Moderate</button>
+    </nav>
+  </footer>
+
+  <!-- Modal: Privacy Policy -->
+  <div id="privacy-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="privacy-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="privacy-title" class="modal-title">Privacy Policy</h2>
+        <button class="modal-close-btn" aria-label="Close Privacy Policy Modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h3>1. Data Collection & Privacy</h3>
+        <p>Vyewscope is a client-side web application designed for educational and visual comparison of video framing
+          across cinema aspect ratios. The site does not sell, rent, or publicly display personal credentials.</p>
+
+        <h3>2. Community Submissions & Email Privacy</h3>
+        <p>When submitting an experience via the "Share Your Format Experience" form, your name and message are
+          displayed publicly for community reference. Your email address is stored privately and is accessible solely to
+          the site developer for administrative purposes. Email addresses are never rendered on the site or shared
+          publicly.</p>
+
+        <h3>3. Embedded Video Services</h3>
+        <p>Video playback is facilitated through YouTube's official embedded player (youtube-nocookie.com). Embedded
+          YouTube videos may place cookies, local storage items, or collect viewing metrics according to Google's
+          standard privacy practices.</p>
+        <p>For detailed information on how Google handles embedded content data, please consult the <a
+            href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy
+            Policy</a>.</p>
+
+        <h3>4. Analytics</h3>
+        <p>Vyewscope operates without third-party tracking scripts, advertising trackers, or telemetry frameworks.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Terms & Conditions -->
+  <div id="terms-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="terms-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="terms-title" class="modal-title">Terms and Conditions</h2>
+        <button class="modal-close-btn" aria-label="Close Terms and Conditions Modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h3>1. Purpose & Use</h3>
+        <p>Vyewscope is provided free of charge for personal, educational, and analytical preview purposes. It allows
+          film enthusiasts, directors, and visitors to visualize how 16:9 YouTube video streams frame within classic
+          cinema aspect ratios.</p>
+
+        <h3>2. Disclaimer & Affiliation</h3>
+        <p>This application is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind. Vyewscope
+          is an independent project and is not affiliated, endorsed, or associated with YouTube, Google LLC, IMAX
+          Corporation, Dolby Laboratories, Odyssey, or any film studio.</p>
+
+        <h3>3. User Responsibilities</h3>
+        <p>Users are solely responsible for ensuring that any YouTube URLs loaded into this preview tool comply with
+          applicable copyright laws, terms of service, and fair-use guidelines.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Moderation -->
+  <div id="admin-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="admin-title">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h2 id="admin-title" class="modal-title">Experience Moderation Panel</h2>
+        <button class="modal-close-btn" aria-label="Close Admin Moderation Modal">&times;</button>
+      </div>
+      <div class="modal-body admin-modal-body">
+        <div class="admin-filters">
+          <button class="admin-filter-btn active" data-filter="all">All</button>
+          <button class="admin-filter-btn" data-filter="approved">Approved</button>
+          <button class="admin-filter-btn" data-filter="pending">Pending</button>
+          <button class="admin-filter-btn" data-filter="rejected">Rejected</button>
+        </div>
+        <div id="admin-feed-list" class="admin-feed-list">
+          <!-- Populated dynamically with Approve, Reject, and DELETE controls -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
