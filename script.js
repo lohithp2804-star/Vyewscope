@@ -345,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ------------------------------------------------------------------------
-  // 5. Dynamic Cover-Fit Recropping Engine
+  // 5. Dynamic Recropping Engine (Unmagnified Native Scale across Formats)
   // ------------------------------------------------------------------------
   function recalculateCropStage() {
     if (!stageFrame || !stageViewport || !mainIframe) return;
@@ -368,9 +368,14 @@ document.addEventListener('DOMContentLoaded', () => {
     let iframeW, iframeH;
 
     if (currentTargetRatio < sourceNativeRatio) {
-      iframeH = containerHeight;
-      iframeW = containerHeight * sourceNativeRatio;
+      // Target ratio is NARROWER than native video ratio (e.g. IMAX 70mm 1.43:1 vs 1.78:1 source):
+      // Do NOT scale the video up / zoom in. Display at native scale (width matches frame width)
+      // leaving visible letterbox space top and bottom where frame is taller than video.
+      iframeW = containerWidth;
+      iframeH = containerWidth / sourceNativeRatio;
     } else {
+      // Target ratio is WIDER than or equal to native ratio (e.g. 1.90, 2.20, 2.39, 1.85):
+      // Keep behavior: scale video to frame width, cropping top/bottom overflow as needed.
       iframeW = containerWidth;
       iframeH = containerWidth / sourceNativeRatio;
     }
