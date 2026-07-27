@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ------------------------------------------------------------------------
-  // 4. PRIMARY YouTube oEmbed Native Aspect Ratio Detection & URL Extraction
+  // 4. PRIMARY YouTube & Vimeo oEmbed Native Aspect Ratio Detection & URL Extraction
   // ------------------------------------------------------------------------
   async function detectNativeAspect(videoId) {
     sourceNativeRatio = 16 / 9;
@@ -281,6 +281,33 @@ document.addEventListener('DOMContentLoaded', () => {
     recalculateCropStage();
   }
 
+  async function detectVimeoNativeAspect(vimeoId, fullVimeoUrl) {
+    sourceNativeRatio = 16 / 9;
+    const targetUrl = (fullVimeoUrl && fullVimeoUrl.startsWith('http'))
+      ? fullVimeoUrl
+      : `https://vimeo.com/${vimeoId}`;
+
+    try {
+      const oembedEndpoint = `https://vimeo.com/api/oembed.json?url=${encodeURIComponent(targetUrl)}`;
+      const response = await fetch(oembedEndpoint);
+      if (response.ok) {
+        const data = await response.json();
+        if (data && data.width && data.height && data.height > 0) {
+          const fetchedRatio = data.width / data.height;
+          if (fetchedRatio > 0.5 && fetchedRatio < 3.5) {
+            sourceNativeRatio = fetchedRatio;
+            recalculateCropStage();
+            return;
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('Vimeo oEmbed endpoint failed. Utilizing standard 16:9 ratio.', err);
+    }
+
+    recalculateCropStage();
+  }
+
   function extractYouTubeId(url) {
     if (!url) return null;
     const cleanUrl = url.trim();
@@ -306,6 +333,40 @@ document.addEventListener('DOMContentLoaded', () => {
     return null;
   }
 
+  function extractVimeoId(url) {
+    if (!url) return null;
+    const cleanUrl = url.trim();
+
+    const patterns = [
+      /(?:https?:\/\/)?(?:www\.)?vimeo\.com\/([0-9]+)/,
+      /(?:https?:\/\/)?player\.vimeo\.com\/video\/([0-9]+)/
+    ];
+
+    for (const pattern of patterns) {
+      const match = cleanUrl.match(pattern);
+      if (match && match[1]) {
+        return match[1];
+      }
+    }
+
+    if (/^[0-9]+$/.test(cleanUrl)) {
+      return cleanUrl;
+    }
+
+    return null;
+  }
+
+  function detectPlatform(url) {
+    if (!url) return null;
+    if (extractYouTubeId(url)) {
+      return 'youtube';
+    }
+    if (extractVimeoId(url)) {
+      return 'vimeo';
+    }
+    return null;
+  }
+
   function showError(msg) {
     urlError.textContent = msg;
     urlError.classList.add('visible');
@@ -326,21 +387,33 @@ document.addEventListener('DOMContentLoaded', () => {
     await detectNativeAspect(videoId);
   }
 
+  async function loadVimeoVideo(vimeoId, fullVimeoUrl, isAutoPlay = false) {
+    currentVideoId = vimeoId;
+    const autoPlayParam = isAutoPlay ? '1' : '0';
+    mainIframe.src = `https://player.vimeo.com/video/${vimeoId}?autoplay=${autoPlayParam}`;
+    
+    await detectVimeoNativeAspect(vimeoId, fullVimeoUrl);
+  }
+
   inputForm.addEventListener('submit', (e) => {
     e.preventDefault();
     clearError();
 
     const inputValue = urlInput.value.trim();
     if (!inputValue) {
-      showError('Please paste a YouTube URL.');
+      showError('Please paste a YouTube or Vimeo link.');
       return;
     }
 
-    const videoId = extractYouTubeId(inputValue);
-    if (videoId) {
+    const platform = detectPlatform(inputValue);
+    if (platform === 'youtube') {
+      const videoId = extractYouTubeId(inputValue);
       loadVideo(videoId, true);
+    } else if (platform === 'vimeo') {
+      const videoId = extractVimeoId(inputValue);
+      loadVimeoVideo(videoId, inputValue, true);
     } else {
-      showError('Invalid YouTube link. Format must be youtube.com/watch?v=..., youtu.be/..., or /shorts/...');
+      showError('Invalid link. Please paste a valid YouTube or Vimeo video link.');
     }
   });
 

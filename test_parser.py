@@ -17,7 +17,30 @@ def extract_youtube_id(url):
         return clean_url
     return None
 
-test_cases = [
+def extract_vimeo_id(url):
+    if not url: return None
+    clean_url = url.strip()
+    patterns = [
+        r'(?:https?://)?(?:www\.)?vimeo\.com/([0-9]+)',
+        r'(?:https?://)?player\.vimeo\.com/video/([0-9]+)'
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, clean_url)
+        if match:
+            return match.group(1)
+    if re.match(r'^[0-9]+$', clean_url):
+        return clean_url
+    return None
+
+def detect_platform(url):
+    if not url: return None
+    if extract_youtube_id(url):
+        return 'youtube'
+    if extract_vimeo_id(url):
+        return 'vimeo'
+    return None
+
+youtube_test_cases = [
     ("https://www.youtube.com/watch?v=Way9Dexny3w", "Way9Dexny3w"),
     ("https://youtu.be/Way9Dexny3w", "Way9Dexny3w"),
     ("https://www.youtube.com/embed/Way9Dexny3w", "Way9Dexny3w"),
@@ -28,9 +51,37 @@ test_cases = [
     ("abc", None)
 ]
 
-all_passed = True
-for url, expected in test_cases:
-    result = extract_youtube_id(url)
-    assert result == expected, f"Failed for {url}: expected {expected}, got {result}"
+vimeo_test_cases = [
+    ("vimeo.com/76979871", "76979871"),
+    ("https://vimeo.com/76979871", "76979871"),
+    ("http://vimeo.com/76979871", "76979871"),
+    ("https://www.vimeo.com/76979871", "76979871"),
+    ("https://player.vimeo.com/video/76979871", "76979871"),
+    ("https://vimeo.com/76979871?foo=bar", "76979871"),
+    ("76979871", "76979871"),
+    ("https://invalid-domain.com/video", None),
+    ("abc", None)
+]
 
-print("All YouTube URL parser test cases passed!")
+platform_test_cases = [
+    ("https://www.youtube.com/watch?v=Way9Dexny3w", "youtube"),
+    ("https://youtu.be/Way9Dexny3w", "youtube"),
+    ("https://vimeo.com/76979871", "vimeo"),
+    ("https://player.vimeo.com/video/76979871", "vimeo"),
+    ("https://invalid-domain.com/video", None),
+    ("abc", None)
+]
+
+for url, expected in youtube_test_cases:
+    result = extract_youtube_id(url)
+    assert result == expected, f"YouTube parser failed for {url}: expected {expected}, got {result}"
+
+for url, expected in vimeo_test_cases:
+    result = extract_vimeo_id(url)
+    assert result == expected, f"Vimeo parser failed for {url}: expected {expected}, got {result}"
+
+for url, expected in platform_test_cases:
+    result = detect_platform(url)
+    assert result == expected, f"Platform detector failed for {url}: expected {expected}, got {result}"
+
+print("All YouTube and Vimeo URL parser and platform detector test cases passed!")
