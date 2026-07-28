@@ -36,7 +36,7 @@
   --transition-normal: 0.25s ease;
   
   /* Layout */
-  --max-width: 1080px;
+  --max-width: 1400px;
   --radius-sm: 4px;
   --radius-md: 8px;
 }
@@ -345,7 +345,7 @@ button, input, textarea, select {
 
 .video-stage-frame {
   width: 100%;
-  max-width: 1000px;
+  max-width: 100%;
   background-color: #000000;
   border: 1px solid var(--panel-border);
   border-radius: var(--radius-sm);
@@ -355,6 +355,7 @@ button, input, textarea, select {
   align-items: center;
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9);
   overflow: hidden;
+  transition: width var(--transition-normal);
 }
 
 .stage-viewport {
@@ -362,7 +363,7 @@ button, input, textarea, select {
   position: relative;
   overflow: hidden;
   background: #000000;
-  transition: height var(--transition-normal);
+  transition: height var(--transition-normal), width var(--transition-normal);
 }
 
 .stage-viewport iframe {

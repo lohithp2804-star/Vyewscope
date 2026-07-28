@@ -418,34 +418,29 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ------------------------------------------------------------------------
-  // 5. Dynamic Recropping Engine (Unmagnified Native Scale across Formats)
+  // 5. Dynamic Recropping Engine (Varanasi Exact Container Sizing Formula)
   // ------------------------------------------------------------------------
   function recalculateCropStage() {
     if (!stageFrame || !stageViewport || !mainIframe) return;
 
-    const frameWidth = stageFrame.clientWidth;
-    if (frameWidth <= 0) return;
+    // Varanasi's exact container-sizing formula
+    const availableHeight = Math.max(100, window.innerHeight - 200);
+    const maxWidthForTallestRatio = availableHeight * 1.43;
+    const vw95 = window.innerWidth * 0.95;
+    const containerWidth = Math.min(vw95, 1400, maxWidthForTallestRatio);
+    const containerHeight = containerWidth / currentTargetRatio;
 
-    // 1. Stage viewport spans 100% full width across all formats (ZERO side borders!)
-    const containerWidth = frameWidth;
-    let containerHeight = containerWidth / currentTargetRatio;
-
-    // Responsive height scaling if container exceeds screen bounds
-    const maxHeight = Math.min(window.innerHeight * 0.70, 750);
-    if (containerHeight > maxHeight) {
-      containerHeight = maxHeight;
-    }
-
-    stageViewport.style.width = '100%';
+    // Apply container sizing to stageViewport & stageFrame
+    stageViewport.style.width = `${Math.round(containerWidth)}px`;
     stageViewport.style.height = `${Math.round(containerHeight)}px`;
+    stageFrame.style.width = `${Math.round(containerWidth)}px`;
 
-    // 2. Video iframe matches full container width (100% uncropped width - ZERO side zooming!)
-    // Preserves 100% of left and right picture from edge to edge, matching Varanasi Formats.
-    const iframeW = containerWidth;
-    const iframeH = containerWidth / sourceNativeRatio;
+    // Video/iframe sizing inside (height-anchored, native-ratio-based)
+    const iframeHeight = containerHeight;
+    const iframeWidth = containerHeight * sourceNativeRatio;
 
-    mainIframe.style.width = `${Math.round(iframeW)}px`;
-    mainIframe.style.height = `${Math.round(iframeH)}px`;
+    mainIframe.style.width = `${Math.round(iframeWidth)}px`;
+    mainIframe.style.height = `${Math.round(iframeHeight)}px`;
   }
 
   let resizeTimeout;
@@ -559,6 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Initializations
+  recalculateCropStage();
   detectNativeAspect(currentVideoId);
   loadCommunityFeed();
 });
