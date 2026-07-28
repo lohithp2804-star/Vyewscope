@@ -418,8 +418,24 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ------------------------------------------------------------------------
-  // 5. Dynamic Recropping Engine (Varanasi Exact Container Sizing Formula)
+  // 5. Dynamic Recropping Engine (Master Frame Principle & Varanasi Container Formula)
   // ------------------------------------------------------------------------
+  // VYEWSCOPE CROP ARCHITECTURE — MASTER FRAME PRINCIPLE
+  // IMAX 70mm is treated as the complete, unscaled master reference — its container
+  // height is set to the video's own true native height at full width (masterHeight),
+  // NOT forced to a literal 1.43:1 geometric box. This means:
+  //   - Zero cropping, zero letterboxing, zero zoom for IMAX 70mm, regardless of the
+  //     source video's actual native ratio.
+  //   - The "1.43:1" label describes what the format represents theatrically, not a
+  //     rigid shape enforced on every video — forcing that shape would require either
+  //     cropping real picture or adding fake bars, both of which contradict the tool's
+  //     purpose: showing complete, honest footage first.
+  //   - Every other format (IMAX 1.90, 70mm 2.20, 35mm 2.39, Dolby 1.85, PLF 2.39)
+  //     crops HEIGHT ONLY from this exact same unscaled master — width and zoom
+  //     never change across any tile. Only the visible vertical window shrinks.
+  // This is deliberate: Vyewscope's purpose is to show how much of the SAME real
+  // video survives at each theatrical format, not to force every format into an
+  // identical decorative container shape.
   function recalculateCropStage() {
     if (!stageFrame || !stageViewport || !mainIframe) return;
 
@@ -428,19 +444,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const maxWidthForTallestRatio = availableHeight * 1.43;
     const vw95 = window.innerWidth * 0.95;
     const containerWidth = Math.min(vw95, 1400, maxWidthForTallestRatio);
-    const containerHeight = containerWidth / currentTargetRatio;
+
+    // Master Height: true unscaled native video height at full container width
+    const masterHeight = containerWidth / sourceNativeRatio;
+
+    // Container height:
+    // IMAX 70mm uses masterHeight (unscaled native master);
+    // Other formats crop height from masterHeight using their theatrical target ratio.
+    let containerHeight = masterHeight;
+    if (currentFormatKey !== 'imax-70mm' && currentTargetRatio) {
+      containerHeight = containerWidth / currentTargetRatio;
+    }
 
     // Apply container sizing to stageViewport & stageFrame
     stageViewport.style.width = `${Math.round(containerWidth)}px`;
     stageViewport.style.height = `${Math.round(containerHeight)}px`;
     stageFrame.style.width = `${Math.round(containerWidth)}px`;
 
-    // Video/iframe sizing inside (height-anchored, native-ratio-based)
-    const iframeHeight = containerHeight;
-    const iframeWidth = containerHeight * sourceNativeRatio;
-
-    mainIframe.style.width = `${Math.round(iframeWidth)}px`;
-    mainIframe.style.height = `${Math.round(iframeHeight)}px`;
+    // Video iframe matches full container width & unscaled master height
+    mainIframe.style.width = `${Math.round(containerWidth)}px`;
+    mainIframe.style.height = `${Math.round(masterHeight)}px`;
   }
 
   let resizeTimeout;
