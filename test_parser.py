@@ -58,6 +58,7 @@ vimeo_test_cases = [
     ("https://www.vimeo.com/76979871", "76979871"),
     ("https://player.vimeo.com/video/76979871", "76979871"),
     ("https://vimeo.com/76979871?foo=bar", "76979871"),
+    ("https://vimeo.com/1213559181?fl=ip&fe=ec", "1213559181"),
     ("76979871", "76979871"),
     ("https://invalid-domain.com/video", None),
     ("abc", None)
@@ -67,6 +68,7 @@ platform_test_cases = [
     ("https://www.youtube.com/watch?v=Way9Dexny3w", "youtube"),
     ("https://youtu.be/Way9Dexny3w", "youtube"),
     ("https://vimeo.com/76979871", "vimeo"),
+    ("https://vimeo.com/1213559181?fl=ip&fe=ec", "vimeo"),
     ("https://player.vimeo.com/video/76979871", "vimeo"),
     ("https://invalid-domain.com/video", None),
     ("abc", None)

@@ -52,7 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let currentFormatKey = 'imax-70mm';
   let currentTargetRatio = FORMAT_RATIOS['imax-70mm'];
-  let currentVideoId = 'Way9Dexny3w';
+  const DEFAULT_VIDEO_URL = 'https://vimeo.com/1213559181?fl=ip&fe=ec';
+  let currentVideoId = '';
 
   // ------------------------------------------------------------------------
   // 3. Supabase Integration & Instant Publish Community Feed
@@ -395,6 +396,17 @@ document.addEventListener('DOMContentLoaded', () => {
     await detectVimeoNativeAspect(vimeoId, fullVimeoUrl);
   }
 
+  async function loadDefaultVideo() {
+    const platform = detectPlatform(DEFAULT_VIDEO_URL);
+    if (platform === 'youtube') {
+      const videoId = extractYouTubeId(DEFAULT_VIDEO_URL);
+      await loadVideo(videoId, false);
+    } else if (platform === 'vimeo') {
+      const videoId = extractVimeoId(DEFAULT_VIDEO_URL);
+      await loadVimeoVideo(videoId, DEFAULT_VIDEO_URL, false);
+    }
+  }
+
   inputForm.addEventListener('submit', (e) => {
     e.preventDefault();
     clearError();
@@ -578,6 +590,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initializations
   recalculateCropStage();
-  detectNativeAspect(currentVideoId);
+  loadDefaultVideo();
   loadCommunityFeed();
 });
