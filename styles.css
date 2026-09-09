@@ -257,6 +257,7 @@ button, input, textarea, select {
    -------------------------------------------------------------------------- */
 .tiles-wrapper {
   width: 100%;
+  max-width: 1400px;
   margin-bottom: 1.5rem;
 }
 
@@ -352,6 +353,7 @@ button, input, textarea, select {
    -------------------------------------------------------------------------- */
 .stage-outer-container {
   width: 100%;
+  max-width: 1400px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -359,17 +361,17 @@ button, input, textarea, select {
 
 .video-stage-frame {
   width: 100%;
-  max-width: 100%;
+  max-width: 1400px;
   background-color: #000000;
-  border: 1px solid var(--panel-border);
+  border: 1px solid rgba(201, 168, 76, 0.3);
   border-radius: var(--radius-sm);
   padding: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.15);
   overflow: hidden;
-  transition: width var(--transition-normal);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .stage-viewport {
@@ -377,16 +379,36 @@ button, input, textarea, select {
   position: relative;
   overflow: hidden;
   background: #000000;
-  transition: height var(--transition-normal), width var(--transition-normal);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.stage-viewport iframe {
+.stage-viewport .stage-media {
+  border: none;
+}
+
+.stage-viewport .video-element {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  background: #000000;
+  z-index: 2;
+  display: block;
+}
+
+.stage-viewport .iframe-element {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   border: none;
+  z-index: 1;
   pointer-events: auto;
+  display: none;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .stage-disclaimer {
@@ -885,7 +907,7 @@ button, input, textarea, select {
   }
 
   .video-stage-frame {
-    padding: 0.35rem;
+    padding: 0;
   }
   
   .footer-nav-links {

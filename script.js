@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const stageFrame = document.getElementById('video-stage-frame');
   const stageViewport = document.getElementById('stage-viewport');
   const mainIframe = document.getElementById('main-youtube-iframe');
+  const mainVideoPlayer = document.getElementById('main-video-player');
 
   // Experience Form DOM
   const expForm = document.getElementById('experience-form');
@@ -52,7 +53,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let currentFormatKey = 'imax-70mm';
   let currentTargetRatio = FORMAT_RATIOS['imax-70mm'];
-  const DEFAULT_VIDEO_URL = 'https://vimeo.com/1213559181?fl=ip&fe=ec';
+  const DEFAULT_HLS_STREAM = 'https://pub-36eeef5229fc41e1bb5e30088592f214.r2.dev/hls/master.m3u8';
+  const DEFAULT_VIMEO_FALLBACK = 'https://vimeo.com/1213559181?fl=ip&fe=ec';
+  let hlsInstance = null;
   let currentVideoId = '';
 
   // ------------------------------------------------------------------------
@@ -380,31 +383,96 @@ document.addEventListener('DOMContentLoaded', () => {
     urlInput.removeAttribute('aria-invalid');
   }
 
+  function loadHlsStream(streamUrl) {
+    if (!mainVideoPlayer) return;
+
+    if (mainIframe) {
+      mainIframe.style.display = 'none';
+      mainIframe.src = '';
+    }
+    mainVideoPlayer.style.display = 'block';
+
+    if (window.Hls && Hls.isSupported()) {
+      if (hlsInstance) {
+        hlsInstance.destroy();
+      }
+      hlsInstance = new Hls({
+        enableWorker: true,
+        lowLatencyMode: false,
+        backBufferLength: 90
+      });
+      hlsInstance.loadSource(streamUrl);
+      hlsInstance.attachMedia(mainVideoPlayer);
+      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+        recalculateCropStage();
+      });
+      hlsInstance.on(Hls.Events.ERROR, (event, data) => {
+        if (data.fatal) {
+          console.warn('HLS stream fatal error, falling back to Vimeo player.', data);
+          loadVimeoVideo('1213559181', DEFAULT_VIMEO_FALLBACK, false);
+        }
+      });
+    } else if (mainVideoPlayer.canPlayType('application/vnd.apple.mpegurl')) {
+      // Safari native HLS
+      mainVideoPlayer.src = streamUrl;
+      mainVideoPlayer.addEventListener('loadedmetadata', () => {
+        recalculateCropStage();
+      });
+    } else {
+      // Fallback
+      loadVimeoVideo('1213559181', DEFAULT_VIMEO_FALLBACK, false);
+    }
+
+    recalculateCropStage();
+  }
+
   async function loadVideo(videoId, isAutoPlay = false) {
     currentVideoId = videoId;
-    const autoPlayParam = isAutoPlay ? '1' : '0';
-    mainIframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=${autoPlayParam}&enablejsapi=1&rel=0&modestbranding=1`;
+    if (hlsInstance) {
+      hlsInstance.destroy();
+      hlsInstance = null;
+    }
+    if (mainVideoPlayer) {
+      mainVideoPlayer.pause();
+      mainVideoPlayer.removeAttribute('src');
+      mainVideoPlayer.load();
+      mainVideoPlayer.style.display = 'none';
+    }
+    if (mainIframe) {
+      mainIframe.style.display = 'block';
+      const autoPlayParam = isAutoPlay ? '1' : '0';
+      mainIframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=${autoPlayParam}&enablejsapi=1&rel=0&modestbranding=1`;
+    }
     
     await detectNativeAspect(videoId);
+    recalculateCropStage();
   }
 
   async function loadVimeoVideo(vimeoId, fullVimeoUrl, isAutoPlay = false) {
     currentVideoId = vimeoId;
-    const autoPlayParam = isAutoPlay ? '1' : '0';
-    mainIframe.src = `https://player.vimeo.com/video/${vimeoId}?autoplay=${autoPlayParam}`;
+    if (hlsInstance) {
+      hlsInstance.destroy();
+      hlsInstance = null;
+    }
+    if (mainVideoPlayer) {
+      mainVideoPlayer.pause();
+      mainVideoPlayer.removeAttribute('src');
+      mainVideoPlayer.load();
+      mainVideoPlayer.style.display = 'none';
+    }
+    if (mainIframe) {
+      mainIframe.style.display = 'block';
+      const autoPlayParam = isAutoPlay ? '1' : '0';
+      mainIframe.src = `https://player.vimeo.com/video/${vimeoId}?autoplay=${autoPlayParam}`;
+    }
     
     await detectVimeoNativeAspect(vimeoId, fullVimeoUrl);
+    recalculateCropStage();
   }
 
-  async function loadDefaultVideo() {
-    const platform = detectPlatform(DEFAULT_VIDEO_URL);
-    if (platform === 'youtube') {
-      const videoId = extractYouTubeId(DEFAULT_VIDEO_URL);
-      await loadVideo(videoId, false);
-    } else if (platform === 'vimeo') {
-      const videoId = extractVimeoId(DEFAULT_VIDEO_URL);
-      await loadVimeoVideo(videoId, DEFAULT_VIDEO_URL, false);
-    }
+  function loadDefaultVideo() {
+    sourceNativeRatio = 1.43;
+    loadHlsStream(DEFAULT_HLS_STREAM);
   }
 
   inputForm.addEventListener('submit', (e) => {
@@ -430,52 +498,50 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ------------------------------------------------------------------------
-  // 5. Dynamic Recropping Engine (Master Frame Principle & Varanasi Container Formula)
+  // 5. Dynamic Recropping Engine (Varanasi Fanpage Exact Screen Size Formula)
   // ------------------------------------------------------------------------
-  // VYEWSCOPE CROP ARCHITECTURE — MASTER FRAME PRINCIPLE
-  // IMAX 70mm is treated as the complete, unscaled master reference — its container
-  // height is set to the video's own true native height at full width (masterHeight),
-  // NOT forced to a literal 1.43:1 geometric box. This means:
-  //   - Zero cropping, zero letterboxing, zero zoom for IMAX 70mm, regardless of the
-  //     source video's actual native ratio.
-  //   - The "1.43:1" label describes what the format represents theatrically, not a
-  //     rigid shape enforced on every video — forcing that shape would require either
-  //     cropping real picture or adding fake bars, both of which contradict the tool's
-  //     purpose: showing complete, honest footage first.
-  //   - Every other format (IMAX 1.90, 70mm 2.20, 35mm 2.39, Dolby 1.85, PLF 2.39)
-  //     crops HEIGHT ONLY from this exact same unscaled master — width and zoom
-  //     never change across any tile. Only the visible vertical window shrinks.
-  // This is deliberate: Vyewscope's purpose is to show how much of the SAME real
-  // video survives at each theatrical format, not to force every format into an
-  // identical decorative container shape.
   function recalculateCropStage() {
-    if (!stageFrame || !stageViewport || !mainIframe) return;
+    if (!stageFrame || !stageViewport) return;
 
-    // Varanasi's exact container-sizing formula
-    const availableHeight = Math.max(100, window.innerHeight - 200);
-    const maxWidthForTallestRatio = availableHeight * 1.43;
-    const vw95 = window.innerWidth * 0.95;
-    const containerWidth = Math.min(vw95, 1400, maxWidthForTallestRatio);
+    // Exact formula from Varanasi Formats fanpage:
+    // availableHeight: window.innerHeight - 200 (with minimum protection)
+    const availableHeight = Math.max(120, window.innerHeight - 200);
+    // containerWidth: Math.min(0.95 * window.innerWidth, 1400, 1.43 * availableHeight)
+    const containerWidth = Math.min(0.95 * window.innerWidth, 1400, 1.43 * availableHeight);
 
-    // Master Height: true unscaled native video height at full container width
-    const masterHeight = containerWidth / sourceNativeRatio;
+    // Selected aspect ratio (1.43, 1.90, 2.20, 2.39, 1.85)
+    const ratio = currentTargetRatio || 1.43;
+    // containerHeight: containerWidth / currentRatio
+    const containerHeight = containerWidth / ratio;
 
-    // Container height:
-    // IMAX 70mm uses masterHeight (unscaled native master);
-    // Other formats crop height from masterHeight using their theatrical target ratio.
-    let containerHeight = masterHeight;
-    if (currentFormatKey !== 'imax-70mm' && currentTargetRatio) {
-      containerHeight = containerWidth / currentTargetRatio;
+    const roundedWidth = Math.round(containerWidth);
+    const roundedHeight = Math.round(containerHeight);
+
+    // Apply exact container dimensions (strictly identical for default video, vimeo, and yt url)
+    stageViewport.style.width = `${roundedWidth}px`;
+    stageViewport.style.height = `${roundedHeight}px`;
+    stageFrame.style.width = `${roundedWidth}px`;
+    stageFrame.style.height = `${roundedHeight}px`;
+
+    // Ensure format selector tiles bar width aligns cleanly with the player
+    const tilesWrapper = document.querySelector('.tiles-wrapper');
+    if (tilesWrapper) {
+      tilesWrapper.style.maxWidth = `${roundedWidth}px`;
     }
 
-    // Apply container sizing to stageViewport & stageFrame
-    stageViewport.style.width = `${Math.round(containerWidth)}px`;
-    stageViewport.style.height = `${Math.round(containerHeight)}px`;
-    stageFrame.style.width = `${Math.round(containerWidth)}px`;
+    // 1. Native HTML5 Video Element (Default Video)
+    if (mainVideoPlayer) {
+      mainVideoPlayer.style.width = '100%';
+      mainVideoPlayer.style.height = '100%';
+    }
 
-    // Video iframe matches full container width & unscaled master height
-    mainIframe.style.width = `${Math.round(containerWidth)}px`;
-    mainIframe.style.height = `${Math.round(masterHeight)}px`;
+    // 2. Embedded Iframe (YouTube or Vimeo)
+    if (mainIframe) {
+      const vRatio = sourceNativeRatio || (16 / 9);
+      const masterHeight = containerWidth / vRatio;
+      mainIframe.style.width = `${roundedWidth}px`;
+      mainIframe.style.height = `${Math.round(masterHeight)}px`;
+    }
   }
 
   let resizeTimeout;
