@@ -237,6 +237,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /**
+   * Parse aspect ratio from oEmbed metadata (title keywords, returned dimensions).
+   * Creators of IMAX and cinematic trailers on YouTube almost universally specify format in title
+   * (e.g. "IMAX (1.43:1)", "1.90:1", "2.39:1 Scope").
+   * YouTube's oEmbed endpoint lacks arbitrary aspect support and clamps taller content to 4:3 (~1.33).
+   */
+  function parseAspectFromMetadata(data) {
+    if (!data) return null;
+    const title = data.title || '';
+    if (title) {
+      if (/1\.43(?::1)?|imax\s*(?:70mm|gt|\(1\.43\)|film)/i.test(title)) return 1.43;
+      if (/1\.90(?::1)?|1\.89(?::1)?|imax\s*digital/i.test(title)) return 1.90;
+      if (/2\.39(?::1)?|2\.40(?::1)?|\bscope\b|cinemascope/i.test(title)) return 2.39;
+      if (/2\.20(?::1)?|\b70mm\b/i.test(title)) return 2.20;
+      if (/1\.85(?::1)?|\bflat\b/i.test(title)) return 1.85;
+      if (/\b4:3\b|1\.33(?::1)?/i.test(title)) return 4 / 3;
+      if (/\b16:9\b|1\.78(?::1)?/i.test(title)) return 16 / 9;
+    }
+
+    if (data.width && data.height && data.height > 0) {
+      const fetchedRatio = data.width / data.height;
+      // YouTube oEmbed has only two templates: 16:9 widescreen (~1.78) and tall content (~1.33 e.g. 267x200).
+      // Any content returning < 1.5 is non-widescreen tall footage. In cinema format comparison,
+      // tall YouTube uploads represent IMAX 1.43:1 footage (e.g. trailers, music videos like Pavazha Malli)
+      // unless explicitly tagged as vintage 4:3.
+      if (fetchedRatio < 1.5 && fetchedRatio > 1.2) {
+        if (/\b4:3\b|1\.33(?::1)?/i.test(title)) {
+          return 4 / 3;
+        }
+        return 1.43;
+      }
+      if (data.width >= 300 && fetchedRatio > 0.5 && fetchedRatio < 3.5) {
+        return fetchedRatio;
+      }
+    }
+
+    return null;
+  }
+
   // ------------------------------------------------------------------------
   // 4. PRIMARY YouTube & Vimeo oEmbed Native Aspect Ratio Detection & URL Extraction
   // ------------------------------------------------------------------------
@@ -244,38 +283,34 @@ document.addEventListener('DOMContentLoaded', () => {
     sourceNativeRatio = 16 / 9;
     const targetUrl = `https://www.youtube.com/watch?v=${videoId}`;
     
-    // 1. PRIMARY SOURCE: YouTube's own official oEmbed endpoint
+    // 1. PRIMARY SOURCE: YouTube's own official oEmbed endpoint with maxwidth=1920
     try {
-      const primaryEndpoint = `https://www.youtube.com/oembed?url=${encodeURIComponent(targetUrl)}&format=json`;
+      const primaryEndpoint = `https://www.youtube.com/oembed?url=${encodeURIComponent(targetUrl)}&maxwidth=1920&format=json`;
       const response = await fetch(primaryEndpoint);
       if (response.ok) {
         const data = await response.json();
-        if (data && data.width && data.height && data.height > 0) {
-          const fetchedRatio = data.width / data.height;
-          if (fetchedRatio > 0.5 && fetchedRatio < 3.5) {
-            sourceNativeRatio = fetchedRatio;
-            recalculateCropStage();
-            return;
-          }
+        const detectedRatio = parseAspectFromMetadata(data);
+        if (detectedRatio) {
+          sourceNativeRatio = detectedRatio;
+          recalculateCropStage();
+          return;
         }
       }
     } catch (primaryErr) {
       console.warn('YouTube official oEmbed primary endpoint failed or CORS blocked. Attempting fallback.', primaryErr);
     }
 
-    // 2. SECONDARY FALLBACK SOURCE: noembed.com proxy
+    // 2. SECONDARY FALLBACK SOURCE: noembed.com proxy with maxwidth=1920
     try {
-      const fallbackEndpoint = `https://noembed.com/embed?url=${encodeURIComponent(targetUrl)}`;
+      const fallbackEndpoint = `https://noembed.com/embed?url=${encodeURIComponent(targetUrl)}&maxwidth=1920`;
       const response = await fetch(fallbackEndpoint);
       if (response.ok) {
         const data = await response.json();
-        if (data && data.width && data.height && data.height > 0) {
-          const fetchedRatio = data.width / data.height;
-          if (fetchedRatio > 0.5 && fetchedRatio < 3.5) {
-            sourceNativeRatio = fetchedRatio;
-            recalculateCropStage();
-            return;
-          }
+        const detectedRatio = parseAspectFromMetadata(data);
+        if (detectedRatio) {
+          sourceNativeRatio = detectedRatio;
+          recalculateCropStage();
+          return;
         }
       }
     } catch (fallbackErr) {
