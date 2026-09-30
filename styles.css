@@ -421,6 +421,21 @@ button, input, textarea, select {
   font-family: var(--font-ui);
 }
 
+.stage-disclaimer-link {
+  color: var(--text-label);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-style: normal;
+  font-weight: 500;
+  margin-left: 0.4rem;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.stage-disclaimer-link:hover {
+  color: var(--text-primary);
+}
+
 /* --------------------------------------------------------------------------
    6. Share Your Format Experience Section
    -------------------------------------------------------------------------- */
