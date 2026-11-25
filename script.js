@@ -24,6 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const expName = document.getElementById('exp-name');
   const expEmail = document.getElementById('exp-email');
   const expMessage = document.getElementById('exp-message');
+  const expWebsite = document.getElementById('exp-website');
+  const expMessageCounter = document.getElementById('exp-message-counter');
   const expSubmitBtn = document.getElementById('exp-submit-btn');
   const expStatus = document.getElementById('exp-status');
   const expFeed = document.getElementById('experience-feed');
@@ -100,8 +102,28 @@ document.addEventListener('DOMContentLoaded', () => {
     return list;
   }
 
+  const NAME_MAX_LENGTH = 60;
+  const EMAIL_MAX_LENGTH = 254;
+  const MESSAGE_MAX_LENGTH = 500;
+  const SUBMIT_COOLDOWN_MS = 60000;
+  const MIN_FORM_DWELL_MS = 1500;
+  const LAST_SUBMIT_KEY = 'vyewscope_last_exp_submit';
+  const formInitTime = Date.now();
+
+  function updateMessageCounter() {
+    if (!expMessage || !expMessageCounter) return;
+    const len = expMessage.value.length;
+    expMessageCounter.textContent = `${len} / ${MESSAGE_MAX_LENGTH}`;
+    expMessageCounter.classList.toggle('at-limit', len >= MESSAGE_MAX_LENGTH);
+  }
+
+  if (expMessage) {
+    expMessage.addEventListener('input', updateMessageCounter);
+    updateMessageCounter();
+  }
+
   /**
-   * Render public community feed
+   * Render public community feed as plain text only (never HTML).
    * Filters for status === 'approved'
    * NEVER renders email address publicly!
    */
@@ -111,32 +133,42 @@ document.addEventListener('DOMContentLoaded', () => {
     const publicEntries = entries.filter(item => !item.status || item.status === 'approved');
 
     if (publicEntries.length === 0) {
-      expFeed.innerHTML = '<div class="feed-empty">No community experiences shared yet. Be the first to share!</div>';
+      const emptyEl = document.createElement('div');
+      emptyEl.className = 'feed-empty';
+      emptyEl.textContent = 'No community experiences shared yet. Be the first to share!';
+      expFeed.replaceChildren(emptyEl);
       return;
     }
 
-    expFeed.innerHTML = '';
+    const fragment = document.createDocumentFragment();
     publicEntries.forEach(item => {
       const card = document.createElement('div');
       card.className = 'feed-card';
-      const timeAgo = formatTimeAgo(item.created_at);
 
-      card.innerHTML = `
-        <div class="feed-card-header">
-          <span class="feed-author">${escapeHtml(item.name)}</span>
-          <span class="feed-time">${timeAgo}</span>
-        </div>
-        <div class="feed-body">${escapeHtml(item.message)}</div>
-      `;
-      expFeed.appendChild(card);
-    });
-  }
+      const header = document.createElement('div');
+      header.className = 'feed-card-header';
 
-  function escapeHtml(str) {
-    if (!str) return '';
-    return str.replace(/[&<>"']/g, (m) => {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+      const authorEl = document.createElement('span');
+      authorEl.className = 'feed-author';
+      authorEl.textContent = typeof item.name === 'string' ? item.name : '';
+
+      const timeEl = document.createElement('span');
+      timeEl.className = 'feed-time';
+      timeEl.textContent = formatTimeAgo(item.created_at);
+
+      header.appendChild(authorEl);
+      header.appendChild(timeEl);
+
+      const bodyEl = document.createElement('div');
+      bodyEl.className = 'feed-body';
+      bodyEl.textContent = typeof item.message === 'string' ? item.message : '';
+
+      card.appendChild(header);
+      card.appendChild(bodyEl);
+      fragment.appendChild(card);
     });
+
+    expFeed.replaceChildren(fragment);
   }
 
   function formatTimeAgo(dateIsoString) {
@@ -177,7 +209,34 @@ document.addEventListener('DOMContentLoaded', () => {
     expForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       expStatus.className = 'form-status-msg';
-      expStatus.style.display = 'none';
+      expStatus.style.display = '';
+      expStatus.textContent = '';
+
+      // Honeypot check: automated bots filling hidden field are rejected before DB write
+      if (expWebsite && expWebsite.value.trim() !== '') {
+        expStatus.textContent = 'Unable to submit right now. Please try again later.';
+        expStatus.className = 'form-status-msg error';
+        return;
+      }
+
+      // Minimum dwell-time guard against instant automated submissions
+      if (Date.now() - formInitTime < MIN_FORM_DWELL_MS) {
+        expStatus.textContent = 'Please take a moment before submitting.';
+        expStatus.className = 'form-status-msg error';
+        return;
+      }
+
+      // Per-browser cooldown against rapid repeat submissions
+      try {
+        const lastSubmit = Number(localStorage.getItem(LAST_SUBMIT_KEY) || 0);
+        if (lastSubmit && Date.now() - lastSubmit < SUBMIT_COOLDOWN_MS) {
+          expStatus.textContent = 'Please wait a minute before sharing another experience.';
+          expStatus.className = 'form-status-msg error';
+          return;
+        }
+      } catch (storageErr) {
+        // Ignore storage read errors
+      }
 
       const nameVal = expName.value.trim();
       const emailVal = expEmail.value.trim();
@@ -185,6 +244,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!nameVal || !emailVal || !msgVal) {
         expStatus.textContent = 'Please fill out all fields.';
+        expStatus.className = 'form-status-msg error';
+        return;
+      }
+
+      if (nameVal.length > NAME_MAX_LENGTH) {
+        expStatus.textContent = `Name must be ${NAME_MAX_LENGTH} characters or fewer.`;
+        expStatus.className = 'form-status-msg error';
+        return;
+      }
+
+      if (emailVal.length > EMAIL_MAX_LENGTH) {
+        expStatus.textContent = 'Please enter a valid email address.';
+        expStatus.className = 'form-status-msg error';
+        return;
+      }
+
+      if (msgVal.length > MESSAGE_MAX_LENGTH) {
+        expStatus.textContent = `Message must be ${MESSAGE_MAX_LENGTH} characters or fewer.`;
         expStatus.className = 'form-status-msg error';
         return;
       }
@@ -209,14 +286,33 @@ document.addEventListener('DOMContentLoaded', () => {
         created_at: new Date().toISOString()
       };
 
+      let supabaseRejected = false;
       if (supabaseClient) {
         try {
-          await supabaseClient.from('experiences').insert([
+          const { error } = await supabaseClient.from('experiences').insert([
             { name: nameVal, email: emailVal, message: msgVal, status: 'approved' }
           ]);
+          if (error) {
+            console.warn('Supabase insert error:', error);
+            supabaseRejected = true;
+          }
         } catch (err) {
           console.warn('Supabase insert fallback:', err);
         }
+      }
+
+      if (supabaseRejected) {
+        expSubmitBtn.disabled = false;
+        expSubmitBtn.textContent = 'Submit Experience';
+        expStatus.textContent = 'Unable to save your experience right now. Please check your entry and try again.';
+        expStatus.className = 'form-status-msg error';
+        return;
+      }
+
+      try {
+        localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+      } catch (storageErr) {
+        // Ignore storage write errors
       }
 
       saveLocalEntry(newEntry);
@@ -230,9 +326,11 @@ document.addEventListener('DOMContentLoaded', () => {
       expName.value = '';
       expEmail.value = '';
       expMessage.value = '';
+      updateMessageCounter();
 
       setTimeout(() => {
-        expStatus.style.display = 'none';
+        expStatus.className = 'form-status-msg';
+        expStatus.textContent = '';
       }, 5000);
     });
   }

@@ -15,7 +15,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="How Vyewscope Works — Guide" />
   <meta property="og:description" content="A plain-language guide to how Vyewscope compares your pasted video across six real cinema aspect ratios, which links it supports, and how the community experience wall works." />
-  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:image" content="https://vyewscope.pages.dev/assets/og-image.png" />
 
   <!-- Fonts: Matching Vyewscope Design System -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -486,13 +486,25 @@
       padding: 1.25rem;
       margin: 1.5rem 0;
     }
+    .exp-mock-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent-soft);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+      display: block;
+    }
     .exp-mock .exp-entry {
       border-top: 1px solid var(--border);
       padding: 0.85rem 0;
     }
-    .exp-mock .exp-entry:first-child {
+    .exp-mock .exp-entry:first-of-type {
       border-top: none;
       padding-top: 0;
+    }
+    .exp-mock .exp-entry:last-child {
+      padding-bottom: 0;
     }
     .exp-name {
       font-family: var(--font-ui);
@@ -827,12 +839,13 @@
       a name, an email, and a short message.
     </p>
     <div class="exp-mock">
+      <span class="exp-mock-label">Example entries — illustrative preview, not real comments</span>
       <div class="exp-entry">
-        <div class="exp-name">A. Rivera</div>
+        <div class="exp-name">Example Viewer 1</div>
         <div class="exp-msg">Tried the new Dune trailer in Scope — the sandworm shot completely changes character at 2.39:1.</div>
       </div>
       <div class="exp-entry">
-        <div class="exp-name">P. Okafor</div>
+        <div class="exp-name">Example Viewer 2</div>
         <div class="exp-msg">Didn't expect IMAX 70mm to look identical to the original video until I read why. Makes sense now.</div>
       </div>
     </div>

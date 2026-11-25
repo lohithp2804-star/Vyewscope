@@ -8,17 +8,17 @@
 
   <!-- Meta Descriptions & SEO -->
   <meta name="description"
-    content="Vyewscope lets cinephiles paste any YouTube video link and compare live framing across six real cinema aspect ratios (IMAX 70mm, IMAX, 70mm, 35mm, Dolby, PLF)." />
+    content="Vyewscope lets cinephiles paste any YouTube or Vimeo video link and compare live framing across six real cinema aspect ratios (IMAX 70mm, IMAX, 70mm, 35mm, Dolby, PLF)." />
   <meta name="keywords"
-    content="cinema aspect ratio, aspect ratio cropper, IMAX 70mm, 35mm, Dolby Cinema, video framing preview, cinephile tool" />
+    content="cinema aspect ratio, aspect ratio cropper, YouTube, Vimeo, IMAX 70mm, 35mm, Dolby Cinema, video framing preview, cinephile tool" />
   <meta name="author" content="Lohith P" />
 
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Vyewscope — Cinema Aspect Ratio Live Preview" />
   <meta property="og:description"
-    content="Paste any YouTube video link and watch it live-cropped across six real cinema aspect ratios." />
-  <meta property="og:image" content="assets/og-image.png" />
+    content="Paste any YouTube or Vimeo video link and watch it live-cropped across six real cinema aspect ratios." />
+  <meta property="og:image" content="https://vyewscope.pages.dev/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -27,8 +27,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Vyewscope — Cinema Aspect Ratio Live Preview" />
   <meta name="twitter:description"
-    content="Compare YouTube video framing live across IMAX 70mm, IMAX, 70mm, 35mm, Dolby, and PLF aspect ratios." />
-  <meta name="twitter:image" content="assets/og-image.png" />
+    content="Compare YouTube and Vimeo video framing live across IMAX 70mm, IMAX, 70mm, 35mm, Dolby, and PLF aspect ratios." />
+  <meta name="twitter:image" content="https://vyewscope.pages.dev/assets/og-image.png" />
 
   <!-- Favicons -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -184,20 +184,32 @@
         <p class="section-subtitle">Observed framing details or format comparisons? Drop your thoughts below.</p>
 
         <form id="experience-form" class="experience-form" novalidate>
+          <!-- Honeypot field to deter automated spam submissions -->
+          <div class="form-honeypot" aria-hidden="true">
+            <label for="exp-website">Website</label>
+            <input type="text" id="exp-website" name="website" tabindex="-1" autocomplete="off" data-lpignore="true"
+              data-1p-ignore="true" />
+          </div>
+
           <div class="form-row">
             <div class="form-group">
               <label for="exp-name">Name</label>
-              <input type="text" id="exp-name" required placeholder="Your name or handle" autocomplete="name" />
+              <input type="text" id="exp-name" maxlength="60" required placeholder="Your name or handle"
+                autocomplete="name" />
             </div>
             <div class="form-group">
               <label for="exp-email">Email <span class="label-private">(Private — for developer only)</span></label>
-              <input type="email" id="exp-email" required placeholder="your.email@domain.com" autocomplete="email" />
+              <input type="email" id="exp-email" maxlength="254" required placeholder="your.email@domain.com"
+                autocomplete="email" />
             </div>
           </div>
 
           <div class="form-group">
-            <label for="exp-message">Message</label>
-            <textarea id="exp-message" rows="3" required
+            <div class="label-row">
+              <label for="exp-message">Message</label>
+              <span id="exp-message-counter" class="char-counter" aria-live="polite">0 / 500</span>
+            </div>
+            <textarea id="exp-message" rows="3" maxlength="500" required
               placeholder="Share how your footage or trailer framed across IMAX, 70mm, or Dolby..."></textarea>
           </div>
 
@@ -275,11 +287,17 @@
         <p>Vyewscope is a client-side web application designed for educational and visual comparison of video framing
           across cinema aspect ratios. The site does not sell, rent, or publicly display personal credentials.</p>
 
-        <h3>2. Community Submissions & Email Privacy</h3>
-        <p>When submitting an experience via the "Share Your Format Experience" form, your name and message are
-          displayed publicly for community reference. Your email address is stored privately and is accessible solely to
-          the site developer for administrative purposes. Email addresses are never rendered on the site or shared
-          publicly.</p>
+        <h3>2. Community Submissions &amp; Email Privacy</h3>
+        <p>When submitting an experience via the "Share Your Format Experience" form, your submitted name, message, and
+          email address are stored in <strong>Supabase</strong> (a third-party database provider) and may also be cached
+          locally in your browser's local storage. Your name and message are displayed publicly for community
+          reference. Your email address is kept private and is accessible solely to the site developer for administrative
+          follow-up; email addresses are never displayed publicly or sold.</p>
+        <p><strong>Retention &amp; Deletion:</strong> Community submissions (names, messages, and private email addresses)
+          are retained for as long as the community wall remains active or until you request removal. To request deletion
+          of your submission and email address at any time, please email <a
+            href="mailto:lohithdaniel2804@gmail.com">lohithdaniel2804@gmail.com</a> from the email address used in your
+          submission or provide your submitted name and details.</p>
 
         <h3>3. Embedded Video Services</h3>
         <p>Video playback is facilitated through YouTube's official embedded player (youtube-nocookie.com). Embedded
@@ -320,6 +338,12 @@
         <h3>3. User Responsibilities</h3>
         <p>Users are solely responsible for ensuring that any YouTube or Vimeo URLs loaded into this preview tool comply
           with applicable copyright laws, terms of service, and fair-use guidelines.</p>
+
+        <h3>4. Community Submissions &amp; Moderation</h3>
+        <p>By submitting an entry to the "Share Your Format Experience" wall, you grant Vyewscope permission to display
+          your submitted name and message publicly. You remain responsible for ensuring your submissions are lawful and
+          respectful. The site developer reserves the right to review, moderate, or remove any user-submitted content at
+          any time and for any reason without prior notice.</p>
       </div>
     </div>
   </div>
