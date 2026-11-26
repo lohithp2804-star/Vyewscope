@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
   <title>Vyewscope — Cinema Aspect Ratio Live Preview & Cropper</title>
+  <link rel="canonical" href="https://vyewscope.pages.dev/" />
 
   <!-- Meta Descriptions & SEO -->
   <meta name="description"
@@ -15,6 +17,8 @@
 
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vyewscope" />
+  <meta property="og:url" content="https://vyewscope.pages.dev/" />
   <meta property="og:title" content="Vyewscope — Cinema Aspect Ratio Live Preview" />
   <meta property="og:description"
     content="Paste any YouTube or Vimeo video link and watch it live-cropped across six real cinema aspect ratios." />
@@ -22,6 +26,7 @@
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Vyewscope — see every frame, every format" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -29,6 +34,28 @@
   <meta name="twitter:description"
     content="Compare YouTube and Vimeo video framing live across IMAX 70mm, IMAX, 70mm, 35mm, Dolby, and PLF aspect ratios." />
   <meta name="twitter:image" content="https://vyewscope.pages.dev/assets/og-image.png" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Vyewscope",
+      "url": "https://vyewscope.pages.dev/",
+      "description": "Preview and compare YouTube and Vimeo videos live across six cinema aspect ratios (IMAX 70mm, IMAX, 70mm, 35mm, Dolby, and PLF).",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Lohith P"
+      }
+    }
+  </script>
 
   <!-- Favicons -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -174,7 +201,7 @@
         </div>
       </div>
 
-      <p class="stage-disclaimer">Framing preview only — not physical screen size. <a href="guide.html" class="stage-disclaimer-link">How it works &rarr;</a></p>
+      <p class="stage-disclaimer">Framing preview only — not physical screen size. <a href="/guide" class="stage-disclaimer-link">How it works &rarr;</a></p>
     </section>
 
     <!-- Share Your Format Experience Section -->
