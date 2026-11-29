@@ -2,7 +2,7 @@
 
 Compare how any YouTube or Vimeo video frames across six cinema aspect ratios in real time.
 
-![Vyewscope](assets/screenshot.png)
+![Vyewscope](assets/og-image.png)
 
 ## Live site
 
