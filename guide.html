@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How Vyewscope Works — Guide</title>
   <link rel="canonical" href="https://vyewscope.pages.dev/guide" />
-  <meta name="description" content="A plain-language guide to how Vyewscope compares your pasted video across six real cinema aspect ratios, which links it supports, and how the community experience wall works." />
+  <meta name="description"
+    content="Learn how to use Vyewscope to preview, compare, and crop videos across cinematic aspect ratios." />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -17,13 +19,15 @@
   <meta property="og:site_name" content="Vyewscope" />
   <meta property="og:url" content="https://vyewscope.pages.dev/guide" />
   <meta property="og:title" content="How Vyewscope Works — Guide" />
-  <meta property="og:description" content="A plain-language guide to how Vyewscope compares your pasted video across six real cinema aspect ratios, which links it supports, and how the community experience wall works." />
+  <meta property="og:description"
+    content="A plain-language guide to how Vyewscope compares your pasted video across six real cinema aspect ratios, which links it supports, and how the community experience wall works." />
   <meta property="og:image" content="https://vyewscope.pages.dev/assets/og-image.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How Vyewscope Works — Guide" />
-  <meta name="twitter:description" content="A plain-language guide to how Vyewscope compares your pasted video across six real cinema aspect ratios, which links it supports, and how the community experience wall works." />
+  <meta name="twitter:description"
+    content="A plain-language guide to how Vyewscope compares your pasted video across six real cinema aspect ratios, which links it supports, and how the community experience wall works." />
   <meta name="twitter:image" content="https://vyewscope.pages.dev/assets/og-image.png" />
 
   <!-- Fonts: Matching Vyewscope Design System -->
@@ -50,7 +54,7 @@
       --muted-dim: #3a4750;
       --warn: #b0763f;
       --warn-bg: rgba(176, 118, 63, 0.12);
-      
+
       --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
       --font-heading: 'Cinzel', serif;
       --font-body: 'EB Garamond', Georgia, serif;
@@ -106,6 +110,7 @@
       text-decoration: none;
       transition: color var(--transition-fast);
     }
+
     a:hover {
       color: var(--white);
     }
@@ -117,6 +122,7 @@
       border-bottom: 1px solid rgba(35, 35, 35, 0.6);
       background: var(--bg);
     }
+
     .header-inner {
       display: flex;
       justify-content: space-between;
@@ -124,6 +130,7 @@
       max-width: 1100px;
       margin: 0 auto;
     }
+
     .wordmark-container {
       display: inline-flex;
       align-items: center;
@@ -132,9 +139,11 @@
       color: var(--white);
       transition: opacity var(--transition-fast);
     }
+
     .wordmark-container:hover {
       opacity: 0.85;
     }
+
     .header-icon {
       width: 22px;
       height: 22px;
@@ -142,6 +151,7 @@
       flex-shrink: 0;
       display: block;
     }
+
     .wordmark {
       font-family: var(--font-heading);
       font-size: clamp(1.15rem, 2.5vw, 1.45rem);
@@ -152,6 +162,7 @@
       line-height: 1;
       margin-right: -0.22em;
     }
+
     .back-link {
       font-family: var(--font-mono);
       font-size: 0.78rem;
@@ -166,6 +177,7 @@
       gap: 0.35rem;
       transition: all var(--transition-fast);
     }
+
     .back-link:hover {
       color: var(--white);
       border-color: var(--accent);
@@ -183,6 +195,7 @@
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
+
     .toc {
       max-width: 820px;
       margin: 0 auto;
@@ -192,6 +205,7 @@
       justify-content: center;
       padding: 0.85rem 1.5rem;
     }
+
     .toc a {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -200,6 +214,7 @@
       text-transform: uppercase;
       transition: color var(--transition-fast);
     }
+
     .toc a:hover {
       color: var(--accent-soft);
     }
@@ -217,6 +232,7 @@
       padding: 3.5rem 1.5rem 1.5rem;
       text-align: center;
     }
+
     .eyebrow {
       font-family: var(--font-mono);
       font-size: 0.75rem;
@@ -225,6 +241,7 @@
       text-transform: uppercase;
       margin-bottom: 1rem;
     }
+
     .hero h1 {
       font-family: var(--font-heading);
       font-weight: 600;
@@ -234,6 +251,7 @@
       color: var(--white);
       letter-spacing: 0.02em;
     }
+
     .hero p {
       font-family: var(--font-body);
       font-size: 1.2rem;
@@ -251,6 +269,7 @@
       border-top: 1px solid var(--border);
       scroll-margin-top: 60px;
     }
+
     .section-label {
       font-family: var(--font-mono);
       font-size: 0.75rem;
@@ -259,6 +278,7 @@
       text-transform: uppercase;
       margin-bottom: 0.75rem;
     }
+
     .section h2 {
       font-family: var(--font-heading);
       font-weight: 600;
@@ -267,6 +287,7 @@
       color: var(--white);
       letter-spacing: 0.02em;
     }
+
     .section p {
       font-family: var(--font-body);
       font-size: 1.15rem;
@@ -274,9 +295,11 @@
       margin: 0 0 1.25rem;
       line-height: 1.7;
     }
+
     .section p:last-child {
       margin-bottom: 0;
     }
+
     .section strong {
       color: var(--white);
       font-weight: 600;
@@ -289,6 +312,7 @@
       padding: 1.5rem 1.75rem;
       margin: 1.75rem 0;
     }
+
     .rule-box p {
       font-family: var(--font-body);
       font-style: italic;
@@ -304,6 +328,7 @@
       margin: 0 auto;
       padding: 0 1.5rem;
     }
+
     .diagram-card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -312,12 +337,14 @@
       margin: 0.5rem 0 2rem;
       overflow-x: auto;
     }
+
     .diagram-card svg {
       width: 100%;
       height: auto;
       min-width: 600px;
       display: block;
     }
+
     .diagram-caption {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -334,11 +361,13 @@
       gap: 1rem;
       margin: 1.75rem 0;
     }
+
     @media (max-width: 580px) {
       .link-grid {
         grid-template-columns: 1fr;
       }
     }
+
     .link-card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -346,12 +375,15 @@
       padding: 1.25rem;
       transition: border-color var(--transition-fast);
     }
+
     .link-card:hover {
       border-color: var(--accent);
     }
+
     .link-card.yes {
       border-color: rgba(61, 106, 147, 0.45);
     }
+
     .link-card .status {
       font-family: var(--font-mono);
       font-size: 0.68rem;
@@ -360,12 +392,15 @@
       margin-bottom: 0.5rem;
       display: block;
     }
+
     .link-card.yes .status {
       color: var(--accent-soft);
     }
+
     .link-card.no .status {
       color: var(--warn);
     }
+
     .link-card .platform {
       font-family: var(--font-ui);
       font-weight: 600;
@@ -373,6 +408,7 @@
       color: var(--white);
       margin-bottom: 0.4rem;
     }
+
     .link-card p {
       font-family: var(--font-ui);
       font-size: 0.85rem;
@@ -380,6 +416,7 @@
       margin: 0;
       line-height: 1.5;
     }
+
     .url-sample {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -396,17 +433,20 @@
       gap: 1.25rem;
       margin: 1.75rem 0;
     }
+
     @media (max-width: 580px) {
       .compare-grid {
         grid-template-columns: 1fr;
       }
     }
+
     .compare-card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 1.25rem;
     }
+
     .compare-card .tag {
       font-family: var(--font-mono);
       font-size: 0.68rem;
@@ -416,6 +456,7 @@
       margin-bottom: 0.75rem;
       display: block;
     }
+
     .compare-card p {
       font-family: var(--font-ui);
       font-size: 0.88rem;
@@ -428,11 +469,13 @@
     .strip-example {
       margin-bottom: 0.25rem;
     }
+
     .strip-row {
       display: flex;
       gap: 4px;
       margin-bottom: 6px;
     }
+
     .strip-tile {
       background: #141414;
       border: 1px solid var(--border);
@@ -453,10 +496,12 @@
       padding: 1.25rem 0;
       border-bottom: 1px solid var(--border);
     }
+
     .limit-item:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
+
     .limit-icon {
       font-family: var(--font-mono);
       color: var(--warn);
@@ -472,6 +517,7 @@
       align-items: center;
       justify-content: center;
     }
+
     .limit-text .limit-title {
       font-family: var(--font-ui);
       font-weight: 600;
@@ -479,6 +525,7 @@
       color: var(--white);
       margin-bottom: 0.25rem;
     }
+
     .limit-text p {
       font-family: var(--font-ui);
       font-size: 0.88rem;
@@ -495,6 +542,7 @@
       padding: 1.25rem;
       margin: 1.5rem 0;
     }
+
     .exp-mock-label {
       font-family: var(--font-mono);
       font-size: 0.68rem;
@@ -504,23 +552,28 @@
       margin-bottom: 0.85rem;
       display: block;
     }
+
     .exp-mock .exp-entry {
       border-top: 1px solid var(--border);
       padding: 0.85rem 0;
     }
+
     .exp-mock .exp-entry:first-of-type {
       border-top: none;
       padding-top: 0;
     }
+
     .exp-mock .exp-entry:last-child {
       padding-bottom: 0;
     }
+
     .exp-name {
       font-family: var(--font-ui);
       font-weight: 600;
       font-size: 0.85rem;
       color: var(--white);
     }
+
     .exp-msg {
       font-family: var(--font-ui);
       font-size: 0.85rem;
@@ -535,17 +588,20 @@
       gap: 1.25rem;
       margin: 1.5rem 0;
     }
+
     @media (max-width: 580px) {
       .audience-grid {
         grid-template-columns: 1fr;
       }
     }
+
     .audience-card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 1.25rem;
     }
+
     .audience-card .who {
       font-family: var(--font-mono);
       font-size: 0.68rem;
@@ -555,6 +611,7 @@
       margin-bottom: 0.6rem;
       display: block;
     }
+
     .audience-card p {
       font-family: var(--font-ui);
       font-size: 0.88rem;
@@ -568,10 +625,12 @@
       border-bottom: 1px solid var(--border);
       padding: 1.35rem 0;
     }
+
     .faq-item:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
+
     .faq-q {
       font-family: var(--font-ui);
       font-weight: 600;
@@ -581,11 +640,13 @@
       display: flex;
       gap: 0.6rem;
     }
+
     .faq-q .q-mark {
       color: var(--accent);
       font-family: var(--font-mono);
       font-weight: 500;
     }
+
     .faq-a {
       font-family: var(--font-body);
       font-size: 1.12rem;
@@ -604,6 +665,7 @@
       border-top: 1px solid var(--border);
       width: 100%;
     }
+
     .footer-cta {
       font-family: var(--font-heading);
       font-size: 1.05rem;
@@ -613,6 +675,7 @@
       margin-bottom: 0.75rem;
       font-weight: 600;
     }
+
     .footer-btn {
       display: inline-block;
       font-family: var(--font-ui);
@@ -626,11 +689,13 @@
       margin-top: 1rem;
       transition: all var(--transition-fast);
     }
+
     .footer-btn:hover {
       background: var(--accent-hover);
       color: var(--white);
       transform: translateY(-1px);
     }
+
     .footer-note {
       font-family: var(--font-mono);
       font-size: 0.68rem;
@@ -641,282 +706,327 @@
     }
   </style>
 </head>
+
 <body>
 
-<header class="site-header">
-  <div class="header-inner">
-    <a href="/" class="wordmark-container" aria-label="Vyewscope Home">
-      <svg class="header-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M 1.25 7 V 1.25 H 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
-        <path d="M 22.75 7 V 1.25 H 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
-        <path d="M 1.25 17 V 22.75 H 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
-        <path d="M 22.75 17 V 22.75 H 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
-      </svg>
-      <span class="wordmark">Vyewscope</span>
-    </a>
-    <a class="back-link" href="/">&larr; Back to Vyewscope</a>
-  </div>
-</header>
-
-<nav class="toc-wrap" aria-label="Guide Table of Contents">
-  <div class="toc">
-    <a href="#how-it-works">How it works</a>
-    <a href="#links">Supported links</a>
-    <a href="#rule">The one rule</a>
-    <a href="#limits">When previews won't be perfect</a>
-    <a href="#experience">Share your experience</a>
-    <a href="#faq">FAQ</a>
-  </div>
-</nav>
-
-<main>
-  <section class="hero">
-    <div class="eyebrow">Guide</div>
-    <h1>How Vyewscope works, and why the same video can look identical or completely different across formats</h1>
-    <p>Everything on this page follows from one simple rule. Here's the full picture — what's supported, what to expect, and why.</p>
-  </section>
-
-  <section class="section" id="motto" style="border-top:none; padding-top:8px;">
-    <div class="rule-box" style="border-color:var(--border); background:var(--panel); text-align:center;">
-      <p style="font-size:1.25rem;">"Show the truth of the frame — never the illusion of one."</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="wordmark-container" aria-label="Vyewscope Home">
+        <svg class="header-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 1.25 7 V 1.25 H 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          <path d="M 22.75 7 V 1.25 H 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          <path d="M 1.25 17 V 22.75 H 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          <path d="M 22.75 17 V 22.75 H 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+        </svg>
+        <span class="wordmark">Vyewscope</span>
+      </a>
+      <a class="back-link" href="/">&larr; Back to Vyewscope</a>
     </div>
-    <p style="text-align:center; font-family:'Inter', sans-serif; font-size:13px; color:var(--muted); margin-top:-4px;">
-      Every choice on this page — and in how Vyewscope crops video — comes back to that one sentence.
-    </p>
-  </section>
+  </header>
 
-  <section class="section" id="how-it-works">
-    <div class="section-label">01 — The idea</div>
-    <h2>Paste a link, see it in six real cinema formats</h2>
-    <p>
-      Vyewscope takes a video you paste and shows it framed inside six real theatrical aspect ratios —
-      <strong>IMAX 70mm, IMAX, 70mm, 35mm, Dolby, and PLF</strong> — side by side, tile by tile. Click a format,
-      and the video below reframes instantly to show exactly how much of that footage a cinema screen in that
-      format would actually put in front of you.
-    </p>
-    <p>
-      It's built for film enthusiasts, students, and anyone curious how a trailer or scene would look different
-      depending on where and how it was projected.
-    </p>
-  </section>
+  <nav class="toc-wrap" aria-label="Guide Table of Contents">
+    <div class="toc">
+      <a href="#how-it-works">How it works</a>
+      <a href="#links">Supported links</a>
+      <a href="#rule">The one rule</a>
+      <a href="#limits">When previews won't be perfect</a>
+      <a href="#experience">Share your experience</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
 
-  <section class="section" id="links">
-    <div class="section-label">02 — Supported links</div>
-    <h2>Which video links work</h2>
-    <p>Paste a link from either of these two platforms:</p>
-    <div class="link-grid">
-      <div class="link-card yes">
-        <span class="status">Supported</span>
-        <div class="platform">YouTube</div>
-        <p>Any public YouTube video link — full videos, shorts, or youtu.be short links.</p>
-        <span class="url-sample">youtube.com/watch?v=... · youtu.be/...</span>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Guide</div>
+      <h1>How Vyewscope works, and why the same video can look identical or completely different across formats</h1>
+      <p>Everything on this page follows from one simple rule. Here's the full picture — what's supported, what to
+        expect, and why.</p>
+    </section>
+
+    <section class="section" id="motto" style="border-top:none; padding-top:8px;">
+      <div class="rule-box" style="border-color:var(--border); background:var(--panel); text-align:center;">
+        <p style="font-size:1.25rem;">"Show the truth of the frame — never the illusion of one."</p>
       </div>
-      <div class="link-card yes">
-        <span class="status">Supported</span>
-        <div class="platform">Vimeo</div>
-        <p>Any public Vimeo video link, using the standard share link from Vimeo's own share button.</p>
-        <span class="url-sample">vimeo.com/123456789</span>
-      </div>
-    </div>
-  </section>
-
-  <div class="diagram-wrap">
-    <div class="diagram-card" id="rule-diagram">
-      <svg viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing one source frame cropped by height into six narrower bands">
-        <rect x="40" y="20" width="600" height="180" fill="#141414" stroke="#3d6a93" stroke-width="1.5"/>
-        <text x="40" y="14" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#8fa5ba" letter-spacing="1">YOUR VIDEO, FULL HEIGHT — NOTHING CROPPED</text>
-        <g stroke="#5c6c7a" stroke-width="1" stroke-dasharray="3,3">
-          <line x1="40" y1="45" x2="640" y2="45"/><line x1="40" y1="175" x2="640" y2="175"/>
-          <line x1="40" y1="65" x2="640" y2="65"/><line x1="40" y1="155" x2="640" y2="155"/>
-          <line x1="40" y1="80" x2="640" y2="80"/><line x1="40" y1="140" x2="640" y2="140"/>
-          <line x1="40" y1="90" x2="640" y2="90"/><line x1="40" y1="130" x2="640" y2="130"/>
-        </g>
-        <text x="648" y="24" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#ffffff">IMAX 70MM · full frame</text>
-        <text x="648" y="49" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#8fa5ba">IMAX 1.90</text>
-        <text x="648" y="69" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#8fa5ba">Dolby 1.85</text>
-        <text x="648" y="84" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#8fa5ba">70mm 2.20</text>
-        <text x="648" y="94" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#8fa5ba">Scope 2.39</text>
-        <line x1="40" y1="210" x2="640" y2="210" stroke="#3d6a93" stroke-width="1"/>
-        <line x1="40" y1="205" x2="40" y2="215" stroke="#3d6a93" stroke-width="1"/>
-        <line x1="640" y1="205" x2="640" y2="215" stroke="#3d6a93" stroke-width="1"/>
-        <text x="340" y="230" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#3d6a93" text-anchor="middle">WIDTH — IDENTICAL FOR EVERY FORMAT, ALWAYS</text>
-      </svg>
-      <p class="diagram-caption">Every format is the same width, at the same zoom. Only the height changes.</p>
-    </div>
-  </div>
-
-  <section class="section" id="rule">
-    <div class="section-label">03 — The one rule</div>
-    <h2>Vyewscope never zooms, stretches, or invents picture</h2>
-    <p>
-      The format labeled <strong>IMAX 70mm</strong> always shows your video exactly as it was uploaded — full
-      width, full height, nothing trimmed, nothing enlarged. Every other format takes that same video, at that
-      same size, and simply trims some of the top and bottom to show what a narrower theatrical screen would
-      reveal.
-    </p>
-    <div class="rule-box">
-      <p>Width and zoom never change. Only how much height survives changes, format by format.</p>
-    </div>
-  </section>
-
-  <section class="section" id="why-vary">
-    <div class="section-label">04 — Why results vary by video</div>
-    <h2>Why some links look the same in every format, and others change a lot</h2>
-    <p>
-      Real IMAX cameras capture a taller image than an ordinary camera does. But almost every video on YouTube
-      or Vimeo — including most movie trailers — is uploaded in standard widescreen, because that's what
-      phones, laptops, and TVs are shaped for. Vyewscope can only show what actually exists in the file you
-      paste. It never adds picture that was never recorded.
-    </p>
-    <div class="compare-grid">
-      <div class="compare-card">
-        <span class="tag">Example: a typical trailer</span>
-        <div class="strip-example">
-          <div class="strip-row"><div class="strip-tile" style="aspect-ratio:1.43">IMAX 70mm</div></div>
-          <div class="strip-row"><div class="strip-tile" style="aspect-ratio:1.90">IMAX</div></div>
-          <div class="strip-row"><div class="strip-tile" style="aspect-ratio:2.39">Scope</div></div>
-        </div>
-        <p>Uploaded in standard widescreen. IMAX 70mm shows that same widescreen shape in full, because that's
-        genuinely all the picture that exists — every tile looks close to the same width-to-height feel.</p>
-      </div>
-      <div class="compare-card">
-        <span class="tag">Example: a true IMAX-shot release</span>
-        <div class="strip-example">
-          <div class="strip-row"><div class="strip-tile" style="aspect-ratio:1.43;height:52px">IMAX 70mm</div></div>
-          <div class="strip-row"><div class="strip-tile" style="aspect-ratio:1.90">IMAX</div></div>
-          <div class="strip-row"><div class="strip-tile" style="aspect-ratio:2.39">Scope</div></div>
-        </div>
-        <p>Occasionally a studio uploads footage genuinely shot on IMAX cameras. Paste one of those, and IMAX
-        70mm will visibly look taller — because this time, that extra picture really exists in the file.</p>
-      </div>
-    </div>
-    <p>Neither case is a fault in the tool. Vyewscope is reporting the truth of the file, not performing a trick to make every video look the same.</p>
-
-    <div class="rule-box" style="margin-top:28px;">
-      <p style="font-style:normal; font-size:16px; font-family:'Inter', sans-serif; color:#e8e8e8;">
-        <strong style="color:#fff;">In one sentence:</strong> if every format looks about the same, your video simply
-        doesn't contain any picture beyond ordinary widescreen — that's not a limitation of Vyewscope, it's an honest
-        reflection of what was actually filmed and uploaded.
+      <p
+        style="text-align:center; font-family:'Inter', sans-serif; font-size:13px; color:var(--muted); margin-top:-4px;">
+        Every choice on this page — and in how Vyewscope crops video — comes back to that one sentence.
       </p>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="limits">
-    <div class="section-label">05 — When previews won't be perfect</div>
-    <h2>A few situations Vyewscope can't fully account for</h2>
-    <p>Most links work cleanly. A small number of cases can still produce an unexpected result — here's what to expect and why:</p>
+    <section class="section" id="how-it-works">
+      <div class="section-label">01 — The idea</div>
+      <h2>Paste a link, see it in six real cinema formats</h2>
+      <p>
+        Vyewscope takes a video you paste and shows it framed inside six real theatrical aspect ratios —
+        <strong>IMAX 70mm, IMAX, 70mm, 35mm, Dolby, and PLF</strong> — side by side, tile by tile. Click a format,
+        and the video below reframes instantly to show exactly how much of that footage a cinema screen in that
+        format would actually put in front of you.
+      </p>
+      <p>
+        It's built for film enthusiasts, students, and anyone curious how a trailer or scene would look different
+        depending on where and how it was projected.
+      </p>
+    </section>
 
-    <div class="limit-item">
-      <span class="limit-icon">01</span>
-      <div class="limit-text">
-        <div class="limit-title">The video itself has letterbox bars baked in</div>
-        <p>Some uploads already contain black bars as part of the video file, added before it was ever uploaded. Vyewscope reads the file as-is, so those bars can appear inside the frame regardless of format.</p>
+    <section class="section" id="links">
+      <div class="section-label">02 — Supported links</div>
+      <h2>Which video links work</h2>
+      <p>Paste a link from either of these two platforms:</p>
+      <div class="link-grid">
+        <div class="link-card yes">
+          <span class="status">Supported</span>
+          <div class="platform">YouTube</div>
+          <p>Any public YouTube video link — full videos, shorts, or youtu.be short links.</p>
+          <span class="url-sample">youtube.com/watch?v=... · youtu.be/...</span>
+        </div>
+        <div class="link-card yes">
+          <span class="status">Supported</span>
+          <div class="platform">Vimeo</div>
+          <p>Any public Vimeo video link, using the standard share link from Vimeo's own share button.</p>
+          <span class="url-sample">vimeo.com/123456789</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="diagram-wrap">
+      <div class="diagram-card" id="rule-diagram">
+        <svg viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Diagram showing one source frame cropped by height into six narrower bands">
+          <rect x="40" y="20" width="600" height="180" fill="#141414" stroke="#3d6a93" stroke-width="1.5" />
+          <text x="40" y="14" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#8fa5ba"
+            letter-spacing="1">YOUR VIDEO, FULL HEIGHT — NOTHING CROPPED</text>
+          <g stroke="#5c6c7a" stroke-width="1" stroke-dasharray="3,3">
+            <line x1="40" y1="45" x2="640" y2="45" />
+            <line x1="40" y1="175" x2="640" y2="175" />
+            <line x1="40" y1="65" x2="640" y2="65" />
+            <line x1="40" y1="155" x2="640" y2="155" />
+            <line x1="40" y1="80" x2="640" y2="80" />
+            <line x1="40" y1="140" x2="640" y2="140" />
+            <line x1="40" y1="90" x2="640" y2="90" />
+            <line x1="40" y1="130" x2="640" y2="130" />
+          </g>
+          <text x="648" y="24" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#ffffff">IMAX 70MM · full
+            frame</text>
+          <text x="648" y="49" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#8fa5ba">IMAX 1.90</text>
+          <text x="648" y="69" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#8fa5ba">Dolby 1.85</text>
+          <text x="648" y="84" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#8fa5ba">70mm 2.20</text>
+          <text x="648" y="94" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#8fa5ba">Scope 2.39</text>
+          <line x1="40" y1="210" x2="640" y2="210" stroke="#3d6a93" stroke-width="1" />
+          <line x1="40" y1="205" x2="40" y2="215" stroke="#3d6a93" stroke-width="1" />
+          <line x1="640" y1="205" x2="640" y2="215" stroke="#3d6a93" stroke-width="1" />
+          <text x="340" y="230" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#3d6a93"
+            text-anchor="middle">WIDTH — IDENTICAL FOR EVERY FORMAT, ALWAYS</text>
+        </svg>
+        <p class="diagram-caption">Every format is the same width, at the same zoom. Only the height changes.</p>
       </div>
     </div>
 
-    <div class="limit-item">
-      <span class="limit-icon">02</span>
-      <div class="limit-text">
-        <div class="limit-title">Embedding is disabled by the uploader</div>
-        <p>Some channels turn off embedding for their videos. If a link won't load, this is the most common reason — try opening it directly on YouTube or Vimeo to confirm.</p>
+    <section class="section" id="rule">
+      <div class="section-label">03 — The one rule</div>
+      <h2>Vyewscope never zooms, stretches, or invents picture</h2>
+      <p>
+        The format labeled <strong>IMAX 70mm</strong> always shows your video exactly as it was uploaded — full
+        width, full height, nothing trimmed, nothing enlarged. Every other format takes that same video, at that
+        same size, and simply trims some of the top and bottom to show what a narrower theatrical screen would
+        reveal.
+      </p>
+      <div class="rule-box">
+        <p>Width and zoom never change. Only how much height survives changes, format by format.</p>
       </div>
-    </div>
+    </section>
 
-    <div class="limit-item">
-      <span class="limit-icon">03</span>
-      <div class="limit-text">
-        <div class="limit-title">Very short or very unusual aspect videos</div>
-        <p>Vertical videos, square videos, or extremely short clips can produce previews that look unusual across some formats, since the underlying shape is far from any cinema ratio to begin with.</p>
+    <section class="section" id="why-vary">
+      <div class="section-label">04 — Why results vary by video</div>
+      <h2>Why some links look the same in every format, and others change a lot</h2>
+      <p>
+        Real IMAX cameras capture a taller image than an ordinary camera does. But almost every video on YouTube
+        or Vimeo — including most movie trailers — is uploaded in standard widescreen, because that's what
+        phones, laptops, and TVs are shaped for. Vyewscope can only show what actually exists in the file you
+        paste. It never adds picture that was never recorded.
+      </p>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <span class="tag">Example: a typical trailer</span>
+          <div class="strip-example">
+            <div class="strip-row">
+              <div class="strip-tile" style="aspect-ratio:1.43">IMAX 70mm</div>
+            </div>
+            <div class="strip-row">
+              <div class="strip-tile" style="aspect-ratio:1.90">IMAX</div>
+            </div>
+            <div class="strip-row">
+              <div class="strip-tile" style="aspect-ratio:2.39">Scope</div>
+            </div>
+          </div>
+          <p>Uploaded in standard widescreen. IMAX 70mm shows that same widescreen shape in full, because that's
+            genuinely all the picture that exists — every tile looks close to the same width-to-height feel.</p>
+        </div>
+        <div class="compare-card">
+          <span class="tag">Example: a true IMAX-shot release</span>
+          <div class="strip-example">
+            <div class="strip-row">
+              <div class="strip-tile" style="aspect-ratio:1.43;height:52px">IMAX 70mm</div>
+            </div>
+            <div class="strip-row">
+              <div class="strip-tile" style="aspect-ratio:1.90">IMAX</div>
+            </div>
+            <div class="strip-row">
+              <div class="strip-tile" style="aspect-ratio:2.39">Scope</div>
+            </div>
+          </div>
+          <p>Occasionally a studio uploads footage genuinely shot on IMAX cameras. Paste one of those, and IMAX
+            70mm will visibly look taller — because this time, that extra picture really exists in the file.</p>
+        </div>
       </div>
-    </div>
+      <p>Neither case is a fault in the tool. Vyewscope is reporting the truth of the file, not performing a trick to
+        make every video look the same.</p>
 
-    <div class="limit-item">
-      <span class="limit-icon">04</span>
-      <div class="limit-text">
-        <div class="limit-title">Region-restricted or age-restricted videos</div>
-        <p>These may fail to load depending on your location or login state, the same way they would on YouTube or Vimeo directly.</p>
+      <div class="rule-box" style="margin-top:28px;">
+        <p style="font-style:normal; font-size:16px; font-family:'Inter', sans-serif; color:#e8e8e8;">
+          <strong style="color:#fff;">In one sentence:</strong> if every format looks about the same, your video simply
+          doesn't contain any picture beyond ordinary widescreen — that's not a limitation of Vyewscope, it's an honest
+          reflection of what was actually filmed and uploaded.
+        </p>
       </div>
-    </div>
+    </section>
 
-    <div class="limit-item">
-      <span class="limit-icon">05</span>
-      <div class="limit-text">
-        <div class="limit-title">YouTube doesn't report a video's exact shape</div>
-        <p>YouTube only tells Vyewscope whether a video is widescreen or taller. For taller videos, Vyewscope assumes the IMAX 1.43:1 shape unless the title says 4:3. A genuine 4:3 video may therefore show thin black bars at the sides. Nothing is cropped or zoomed. Vimeo reports a video's real dimensions, so this doesn't apply there.</p>
+    <section class="section" id="limits">
+      <div class="section-label">05 — When previews won't be perfect</div>
+      <h2>A few situations Vyewscope can't fully account for</h2>
+      <p>Most links work cleanly. A small number of cases can still produce an unexpected result — here's what to expect
+        and why:</p>
+
+      <div class="limit-item">
+        <span class="limit-icon">01</span>
+        <div class="limit-text">
+          <div class="limit-title">The video itself has letterbox bars baked in</div>
+          <p>Some uploads already contain black bars as part of the video file, added before it was ever uploaded.
+            Vyewscope reads the file as-is, so those bars can appear inside the frame regardless of format.</p>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <section class="section" id="experience">
-    <div class="section-label">06 — Share your experience</div>
-    <h2>Why the community wall exists, and what it's for</h2>
-    <p>
-      Below the video stage, anyone can leave a short note about what they noticed — a comparison that
-      surprised them, a trailer that framed unusually well, or just a reaction to trying the tool. It asks for
-      a name, an email, and a short message.
+      <div class="limit-item">
+        <span class="limit-icon">02</span>
+        <div class="limit-text">
+          <div class="limit-title">Embedding is disabled by the uploader</div>
+          <p>Some channels turn off embedding for their videos. If a link won't load, this is the most common reason —
+            try opening it directly on YouTube or Vimeo to confirm.</p>
+        </div>
+      </div>
+
+      <div class="limit-item">
+        <span class="limit-icon">03</span>
+        <div class="limit-text">
+          <div class="limit-title">Very short or very unusual aspect videos</div>
+          <p>Vertical videos, square videos, or extremely short clips can produce previews that look unusual across some
+            formats, since the underlying shape is far from any cinema ratio to begin with.</p>
+        </div>
+      </div>
+
+      <div class="limit-item">
+        <span class="limit-icon">04</span>
+        <div class="limit-text">
+          <div class="limit-title">Region-restricted or age-restricted videos</div>
+          <p>These may fail to load depending on your location or login state, the same way they would on YouTube or
+            Vimeo directly.</p>
+        </div>
+      </div>
+
+      <div class="limit-item">
+        <span class="limit-icon">05</span>
+        <div class="limit-text">
+          <div class="limit-title">YouTube doesn't report a video's exact shape</div>
+          <p>YouTube only tells Vyewscope whether a video is widescreen or taller. For taller videos, Vyewscope assumes
+            the IMAX 1.43:1 shape unless the title says 4:3. A genuine 4:3 video may therefore show thin black bars at
+            the sides. Nothing is cropped or zoomed. Vimeo reports a video's real dimensions, so this doesn't apply
+            there.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-label">06 — Share your experience</div>
+      <h2>Why the community wall exists, and what it's for</h2>
+      <p>
+        Below the video stage, anyone can leave a short note about what they noticed — a comparison that
+        surprised them, a trailer that framed unusually well, or just a reaction to trying the tool. It asks for
+        a name, an email, and a short message.
+      </p>
+      <div class="exp-mock">
+        <span class="exp-mock-label">Example entries — illustrative preview, not real comments</span>
+        <div class="exp-entry">
+          <div class="exp-name">Example Viewer 1</div>
+          <div class="exp-msg">Tried the new Dune trailer in Scope — the sandworm shot completely changes character at
+            2.39:1.</div>
+        </div>
+        <div class="exp-entry">
+          <div class="exp-name">Example Viewer 2</div>
+          <div class="exp-msg">Didn't expect IMAX 70mm to look identical to the original video until I read why. Makes
+            sense now.</div>
+        </div>
+      </div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <span class="who">For the audience</span>
+          <p>Names and messages are shown publicly, so visitors can see what other people discovered, get ideas for
+            videos worth comparing, and feel part of an ongoing conversation rather than using the tool alone.</p>
+        </div>
+        <div class="audience-card">
+          <span class="who">For the developer</span>
+          <p>Every submission is a small piece of real feedback — what's working, what surprised people, and which
+            videos are worth featuring next. Email addresses are kept private and are never shown publicly; they exist
+            only so genuine follow-up is possible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-label">07 — Quick answers</div>
+      <h2>Common questions</h2>
+
+      <div class="faq-item">
+        <p class="faq-q"><span class="q-mark">Q.</span> Why don't I see black bars anywhere?</p>
+        <p class="faq-a">Because Vyewscope only ever removes picture, never adds it. Black bars would mean padding out
+          space that doesn't exist in your video — the opposite of what the tool is built to do.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q"><span class="q-mark">Q.</span> Why does IMAX 70mm sometimes look identical to a normal
+          widescreen video?</p>
+        <p class="faq-a">Because for that particular video, it is identical — the file simply doesn't contain any
+          picture beyond standard widescreen. IMAX 70mm always shows everything that exists, whatever that turns out to
+          be.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q"><span class="q-mark">Q.</span> Does the video ever get zoomed in to fill a format?</p>
+        <p class="faq-a">No, never. Every format shows the video at exactly the same scale. If a format looks closer,
+          it's because more of the frame's edges were trimmed away, not because anything was enlarged.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q"><span class="q-mark">Q.</span> A link I pasted didn't load — why?</p>
+        <p class="faq-a">Check that it's a public YouTube or Vimeo link with embedding enabled. See "When previews won't
+          be perfect" above for the most common causes.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q"><span class="q-mark">Q.</span> Is my email visible if I share an experience?</p>
+        <p class="faq-a">No. Only your name and message are shown publicly. Your email is private and used only by the
+          developer for follow-up.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-cta">See it for yourself</div>
+    <p style="font-family:'EB Garamond', serif; font-size:16px; color:#cfcfcf; max-width:440px; margin:0 auto 8px;">
+      Paste any trailer and watch the same rule play out in real time.
     </p>
-    <div class="exp-mock">
-      <span class="exp-mock-label">Example entries — illustrative preview, not real comments</span>
-      <div class="exp-entry">
-        <div class="exp-name">Example Viewer 1</div>
-        <div class="exp-msg">Tried the new Dune trailer in Scope — the sandworm shot completely changes character at 2.39:1.</div>
-      </div>
-      <div class="exp-entry">
-        <div class="exp-name">Example Viewer 2</div>
-        <div class="exp-msg">Didn't expect IMAX 70mm to look identical to the original video until I read why. Makes sense now.</div>
-      </div>
-    </div>
-    <div class="audience-grid">
-      <div class="audience-card">
-        <span class="who">For the audience</span>
-        <p>Names and messages are shown publicly, so visitors can see what other people discovered, get ideas for videos worth comparing, and feel part of an ongoing conversation rather than using the tool alone.</p>
-      </div>
-      <div class="audience-card">
-        <span class="who">For the developer</span>
-        <p>Every submission is a small piece of real feedback — what's working, what surprised people, and which videos are worth featuring next. Email addresses are kept private and are never shown publicly; they exist only so genuine follow-up is possible.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="section-label">07 — Quick answers</div>
-    <h2>Common questions</h2>
-
-    <div class="faq-item">
-      <p class="faq-q"><span class="q-mark">Q.</span> Why don't I see black bars anywhere?</p>
-      <p class="faq-a">Because Vyewscope only ever removes picture, never adds it. Black bars would mean padding out space that doesn't exist in your video — the opposite of what the tool is built to do.</p>
-    </div>
-
-    <div class="faq-item">
-      <p class="faq-q"><span class="q-mark">Q.</span> Why does IMAX 70mm sometimes look identical to a normal widescreen video?</p>
-      <p class="faq-a">Because for that particular video, it is identical — the file simply doesn't contain any picture beyond standard widescreen. IMAX 70mm always shows everything that exists, whatever that turns out to be.</p>
-    </div>
-
-    <div class="faq-item">
-      <p class="faq-q"><span class="q-mark">Q.</span> Does the video ever get zoomed in to fill a format?</p>
-      <p class="faq-a">No, never. Every format shows the video at exactly the same scale. If a format looks closer, it's because more of the frame's edges were trimmed away, not because anything was enlarged.</p>
-    </div>
-
-    <div class="faq-item">
-      <p class="faq-q"><span class="q-mark">Q.</span> A link I pasted didn't load — why?</p>
-      <p class="faq-a">Check that it's a public YouTube or Vimeo link with embedding enabled. See "When previews won't be perfect" above for the most common causes.</p>
-    </div>
-
-    <div class="faq-item">
-      <p class="faq-q"><span class="q-mark">Q.</span> Is my email visible if I share an experience?</p>
-      <p class="faq-a">No. Only your name and message are shown publicly. Your email is private and used only by the developer for follow-up.</p>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="footer-cta">See it for yourself</div>
-  <p style="font-family:'EB Garamond', serif; font-size:16px; color:#cfcfcf; max-width:440px; margin:0 auto 8px;">
-    Paste any trailer and watch the same rule play out in real time.
-  </p>
-  <a class="footer-btn" href="/">Open Vyewscope</a>
-  <div class="footer-note">VYEWSCOPE — SEE EVERY FRAME, EVERY FORMAT</div>
-</footer>
+    <a class="footer-btn" href="/">Open Vyewscope</a>
+    <div class="footer-note">VYEWSCOPE — SEE EVERY FRAME, EVERY FORMAT</div>
+  </footer>
 
 </body>
+
 </html>
